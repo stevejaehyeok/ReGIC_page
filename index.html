@@ -1693,20 +1693,20 @@ main .rgg-timeline .button { flex: none; width: var(--rgg-play-width); padding-i
         <p class="section-summary">Watch objects settle under gravity, then see how individual objects can be moved, rotated, and resized in the reconstructed scene.</p>
       </header>
       <div class="scene-stage">
-      <article class="example" data-editing-scene="gen_library">
-        <video class="edit-video" width="1536" height="1024" muted loop playsinline controls preload="auto" aria-label="Object editing in the Library scene" src="assets/videos/ours_demo_library2.mp4"></video>
+      <article class="example" data-editing-scene="street">
+        <video class="edit-video" muted loop playsinline controls preload="none" aria-label="Object editing in the Street scene" src="assets/videos/ours_demo_street_eff.mp4"></video>
       </article>
       <article class="example" data-editing-scene="mountain" hidden>
         <video class="edit-video" width="1536" height="1024" muted loop playsinline controls preload="none" aria-label="Object editing in the Mountain scene" src="assets/videos/ours_demo_mountain.mp4"></video>
-      </article>
-      <article class="example" data-editing-scene="street" hidden>
-        <video class="edit-video" muted loop playsinline controls preload="none" aria-label="Object editing in the Street scene" src="assets/videos/ours_demo_street_eff.mp4"></video>
       </article>
       <article class="example" data-editing-scene="spinnerf_10" hidden>
         <video class="edit-video" width="1536" height="864" muted loop playsinline controls preload="auto" aria-label="Object editing in the SPIn-NeRF #10 scene" src="assets/videos/ours_demo_spinnerf_10.mp4"></video>
       </article>
       <article class="example" data-editing-scene="scannetpp-demo" hidden>
         <video class="edit-video" width="1536" height="1024" muted loop playsinline controls preload="auto" aria-label="Object editing in the ScanNet++ scene" src="assets/videos/ours_demo_scannetpp.mp4"></video>
+      </article>
+      <article class="example" data-editing-scene="gen_library" hidden>
+        <video class="edit-video" width="1536" height="1024" muted loop playsinline controls preload="auto" aria-label="Object editing in the Library scene" src="assets/videos/ours_demo_library2.mp4"></video>
       </article>
       </div>
       <div class="scene-tabs" id="editing-choices" aria-label="Object editing scenes"></div>
@@ -1750,21 +1750,6 @@ main .rgg-timeline .button { flex: none; width: var(--rgg-play-width); padding-i
       return {start, cancel, get played() { return played; }};
     }
 
-    // Start the selected video even when the editing section is scrolled out of view.
-    for (const video of document.querySelectorAll('#editing .edit-video')) {
-      const panel = video.closest('[data-editing-scene]');
-      const startup = createPlaybackRetry(video, {canPlay: () => !document.hidden && !panel.hidden});
-      const tryPlay = () => { if (!startup.played) startup.start(); };
-      const stopWatching = () => {
-        document.removeEventListener('visibilitychange', tryPlay);
-        document.removeEventListener('regic-example-change', tryPlay);
-      };
-      document.addEventListener('visibilitychange', tryPlay);
-      document.addEventListener('regic-example-change', tryPlay);
-      video.addEventListener('playing', stopWatching, {once: true});
-      video.addEventListener('error', stopWatching, {once: true});
-      tryPlay();
-    }
   </script>
   <section class="section" id="physics" aria-labelledby="physics-title">
     <div class="container is-max-desktop"><div class="columns is-centered"><div class="column is-full-width">
@@ -2061,8 +2046,7 @@ function mountSceneTabs(tabs, entries, initialKey) {
   const config = id => JSON.parse(document.getElementById(id).textContent);
   const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
 
-  function watchVisibility(videos, onChange) {
-    const minimum = 0.1;
+  function watchVisibility(videos, onChange, {minimum = 0.1} = {}) {
     const visible = new Set();
     let active = false;
     function update() {
@@ -2085,10 +2069,10 @@ function mountSceneTabs(tabs, entries, initialKey) {
         visible.clear();
         for (const video of videos) {
           const rect = video.getBoundingClientRect();
-          const width = Math.max(0, Math.min(rect.right, document.documentElement.clientWidth) - Math.max(0, rect.left));
-          const height = Math.max(0, Math.min(rect.bottom, document.documentElement.clientHeight) - Math.max(0, rect.top));
+          const width = Math.min(rect.right, document.documentElement.clientWidth) - Math.max(0, rect.left);
+          const height = Math.min(rect.bottom, document.documentElement.clientHeight) - Math.max(0, rect.top);
           const area = rect.width * rect.height;
-          if (area > 0 && width * height >= minimum * area) visible.add(video);
+          if (area > 0 && width >= 0 && height >= 0 && width * height >= minimum * area) visible.add(video);
         }
         update();
       };
@@ -2099,6 +2083,30 @@ function mountSceneTabs(tabs, entries, initialKey) {
       measure();
     }
     document.addEventListener('visibilitychange', update);
+  }
+
+  // Wait for the Street video to reach the viewport before starting it.
+  for (const video of document.querySelectorAll('#editing .edit-video')) {
+    const panel = video.closest('[data-editing-scene]');
+    const waitForView = panel.dataset.editingScene === 'street';
+    let inView = !waitForView;
+    const startup = createPlaybackRetry(video, {canPlay: () => inView && !document.hidden && !panel.hidden});
+    const tryPlay = () => { if (!startup.played) startup.start(); };
+    const stopWatching = () => {
+      document.removeEventListener('visibilitychange', tryPlay);
+      document.removeEventListener('regic-example-change', tryPlay);
+    };
+    document.addEventListener('visibilitychange', tryPlay);
+    document.addEventListener('regic-example-change', tryPlay);
+    video.addEventListener('playing', stopWatching, {once: true});
+    video.addEventListener('error', stopWatching, {once: true});
+    if (waitForView) {
+      watchVisibility([video], visible => {
+        inView = visible;
+        tryPlay();
+      }, {minimum: 0});
+    }
+    tryPlay();
   }
 
   const teaser = document.getElementById('project-teaser');
