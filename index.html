@@ -1734,7 +1734,8 @@ main .rgg-timeline .button { flex: none; width: var(--rgg-play-width); padding-i
     function createPlaybackRetry(video, {
       canPlay,
       play = () => video.play(),
-      onError = () => {}
+      onError = () => {},
+      retryOnAbort = false
     }) {
       let timer;
       let pending = false;
@@ -1757,7 +1758,8 @@ main .rgg-timeline .button { flex: none; width: var(--rgg-play-width); padding-i
         }, error => {
           pending = false;
           onError(error);
-          if (!played && !video.error && error.name !== 'NotSupportedError' && canPlay()) {
+          const shouldRetry = !played || (retryOnAbort && error.name === 'AbortError');
+          if (shouldRetry && !video.error && error.name !== 'NotSupportedError' && canPlay()) {
             timer = setTimeout(start, 100);
           }
         });
@@ -2103,30 +2105,6 @@ function mountSceneTabs(tabs, entries, initialKey) {
     document.addEventListener('visibilitychange', update);
   }
 
-  // Wait for the Street video to reach the viewport before starting it.
-  for (const video of document.querySelectorAll('#editing .edit-video')) {
-    const panel = video.closest('[data-editing-scene]');
-    const waitForView = panel.dataset.editingScene === 'street';
-    let inView = !waitForView;
-    const startup = createPlaybackRetry(video, {canPlay: () => inView && !document.hidden && !panel.hidden});
-    const tryPlay = () => { if (!startup.played) startup.start(); };
-    const stopWatching = () => {
-      document.removeEventListener('visibilitychange', tryPlay);
-      document.removeEventListener('regic-example-change', tryPlay);
-    };
-    document.addEventListener('visibilitychange', tryPlay);
-    document.addEventListener('regic-example-change', tryPlay);
-    video.addEventListener('playing', stopWatching, {once: true});
-    video.addEventListener('error', stopWatching, {once: true});
-    if (waitForView) {
-      watchVisibility([video], visible => {
-        inView = visible;
-        tryPlay();
-      }, {minimum: 0});
-    }
-    tryPlay();
-  }
-
   const teaser = document.getElementById('project-teaser');
   let resumeTeaser = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   watchVisibility([teaser], visible => {
@@ -2142,9 +2120,44 @@ function mountSceneTabs(tabs, entries, initialKey) {
   const editingExamples = Array.from(document.querySelectorAll('[data-editing-scene]'), panel => ({
     key: panel.dataset.editingScene, name: editingLabels[panel.dataset.editingScene], panel
   }));
-  mountSceneTabs(document.getElementById('editing-choices'), editingExamples);
   const editingStage = document.querySelector('#editing .scene-stage');
-  const editingVideos = [...editingStage.querySelectorAll('.edit-video')];
+  const editingPlayers = editingExamples.map(({key, panel}) => {
+    const video = panel.querySelector('.edit-video');
+    const isStreet = key === 'street';
+    let inView = false;
+    const startup = createPlaybackRetry(video, {
+      canPlay: () => !panel.hidden && !document.hidden && (!isStreet || inView || startup.played),
+      retryOnAbort: true
+    });
+    if (isStreet) {
+      // Wait until the Street video first reaches the viewport.
+      watchVisibility([video], visible => {
+        inView = visible;
+        if (visible && !startup.played) startup.start();
+      }, {minimum: 0});
+    }
+    video.addEventListener('play', () => {
+      if (panel.hidden) video.pause();
+    });
+    return {panel, video, startup};
+  });
+  let selectedEditingPlayer;
+  document.addEventListener('regic-example-change', () => {
+    const next = editingPlayers.find(({panel}) => !panel.hidden);
+    if (next === selectedEditingPlayer) return;
+    if (selectedEditingPlayer) {
+      selectedEditingPlayer.startup.cancel();
+      selectedEditingPlayer.video.pause();
+    }
+    selectedEditingPlayer = next;
+    next?.startup.start();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (!selectedEditingPlayer?.startup.played) selectedEditingPlayer?.startup.start();
+  });
+  mountSceneTabs(document.getElementById('editing-choices'), editingExamples);
+
+  const editingVideos = editingPlayers.map(({video}) => video);
   function sizeEditingStage() {
     const aspects = editingVideos.map(video => {
       const width = video.videoWidth || Number(video.getAttribute('width'));
