@@ -847,7 +847,7 @@ main h3.title, .layer-panel .tric-options .title, .tric-improvements .tric-metri
 }
 #tric .cloud-heading[data-method-heading="independent"] { font-weight: 400; }
 .cloud-grid .model-name { white-space: nowrap; }
-.cloud-grid tbody tr + tr td, .cloud-grid tfoot .tric-metric-label { border-block-start: 1px solid var(--viewer-rule); }
+.cloud-grid tbody tr + tr td { border-block-start: 1px solid var(--viewer-rule); }
 .tric-options { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .85rem; margin-bottom: .65rem; }
 .tric-viewer-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; max-width: 100%; margin-inline-start: auto; }
 .scene-stage > .example { margin-top: 0; }
@@ -910,38 +910,59 @@ main h3.title, .layer-panel .tric-options .title, .tric-improvements .tric-metri
   cursor: ew-resize;
 }
 .tric-improvements { background: var(--regic-tint-gradient); }
-.cloud-grid .tric-metric-label { padding: .5rem .6rem .1rem; text-align: center; }
-.cloud-grid .tric-metric { padding: .1rem .6rem .55rem; text-align: center; }
-.tric-metric-name { display: inline-block; color: var(--regic-navy); font-size: clamp(.9rem, 1.9vw, 1.18rem); font-weight: 700; }
+.cloud-grid .tric-metric-cell {
+  padding: .48rem clamp(.45rem, 1vw, .85rem);
+  border-block-end: 1px solid var(--viewer-rule);
+  vertical-align: top;
+}
+.tric-metric-list {
+  display: grid;
+  gap: .3rem;
+  margin: 0;
+}
+.tric-metric {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: .15rem .4rem;
+}
+.tric-metric-name {
+  color: var(--regic-navy);
+  font-size: clamp(.75rem, 1.2vw, .95rem);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
 .tric-metric-before, .tric-metric-after {
   color: #34516c;
-  font-size: clamp(.96rem, 1.85vw, 1.35rem);
+  font-size: clamp(.85rem, 1.35vw, 1.05rem);
   font-variant-numeric: tabular-nums;
 }
 .tric-metric-values {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
-  align-items: center;
-  gap: .15rem .55rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: .15rem .4rem;
+  margin: 0;
 }
-.tric-metric-after { grid-column: 2; color: var(--regic-navy); font-weight: 750; }
-.tric-metric-values .tric-metric-change { grid-column: 3; justify-self: start; }
-@media (max-width: 600px) {
-  .tric-metric-values { grid-template-columns: 1fr; }
-  .tric-metric-values :is(.tric-metric-after, .tric-metric-change) { grid-column: 1; justify-self: center; }
-}
+.tric-metric-after { color: var(--regic-navy); font-weight: 750; }
 .tric-metric-change {
-  padding: .14rem .48rem;
+  padding: .1rem .4rem;
   border-radius: 1rem;
   background: #e2ebf3;
   color: #36536e;
-  font-size: clamp(.82rem, 1.5vw, 1.06rem);
+  font-size: clamp(.68rem, 1vw, .85rem);
   font-weight: 750;
   white-space: nowrap;
 }
 .tric-metric:has(.tric-metric-change[data-direction="lower"]) .tric-metric-after { color: #079932; }
 .tric-metric-change[data-direction="lower"] { background: #d8ffc8; color: #068127; }
 .tric-metric-change[data-direction="higher"] { background: #fce5dd; color: #8b3528; }
+@container tric-scenes (max-width: 40rem) {
+  .tric-metric { grid-template-columns: 1fr; align-content: start; text-align: center; }
+  .tric-metric-values { justify-content: center; }
+  .tric-metric-name { margin-inline: auto; }
+}
 .tric-data-note { margin-top: .7rem; color: #644e24; font-size: .85rem; }
 .tric-help { margin-bottom: 1.25rem; }
 .tric-walkthrough { margin-bottom: 2rem; }
@@ -982,12 +1003,11 @@ main h3.title, .layer-panel .tric-options .title, .tric-improvements .tric-metri
 .tric-scene:fullscreen .cloud-grid {
   display: grid;
   height: 100%;
-  grid-template-rows: auto minmax(12rem, 1fr) auto;
+  grid-template-rows: auto minmax(12rem, 1fr);
 }
-.tric-scene:fullscreen .cloud-grid :is(thead, tfoot) { display: block; }
+.tric-scene:fullscreen .cloud-grid thead { display: block; }
 .tric-scene:fullscreen .cloud-grid tbody { display: grid; grid-auto-rows: minmax(0, 1fr); }
 .tric-scene:fullscreen .cloud-grid tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.tric-scene:fullscreen .cloud-grid .tric-metric-label { grid-column: 1 / -1; }
 .tric-scene:fullscreen .cloud-grid canvas { height: 100%; min-height: 0; aspect-ratio: auto; }
 @media (max-width: 767px) {
   .replay-grid figcaption { font-size: .75rem; overflow-wrap: anywhere; }
@@ -1359,10 +1379,64 @@ main .rgg-timeline .button { flex: none; width: var(--rgg-play-width); padding-i
 </style>
 <style>
 
+#physics-examples, #tric-scenes, #rgg-scenes { position: relative; }
+#tric-scenes { container: tric-scenes / inline-size; }
+#rgg-scenes { container-type: inline-size; }
+.scene-navigation {
+  --scene-arrow-size: clamp(2rem, 2.7vw, 2.6rem);
+  --scene-arrow-gap: clamp(.25rem, .6vw, .65rem);
+  /* Anchor to the shared stage so changing the active example leaves the controls in place. */
+  --scene-arrow-inset: min(
+    calc(100% + var(--scene-arrow-gap)),
+    calc(50% + 50vw - var(--scene-arrow-size) - .5rem)
+  );
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+#physics-scene-navigation {
+  --scene-arrow-center: calc((max(100px, var(--replay-base-height)) - var(--replay-caption-space)) / 2);
+}
+#tric-scene-navigation {
+  --scene-arrow-center: calc(37.5cqi + clamp(3rem, 8vh, 5.5rem) + 11.5rem);
+}
+#rgg-scene-navigation {
+  --scene-arrow-center: calc(18.75cqi + 7rem);
+}
+@media (max-width: 767px) {
+  #tric-scene-navigation { --scene-arrow-center: calc(50cqi + 17rem); }
+  #rgg-scene-navigation { --scene-arrow-center: calc(25cqi + 7rem); }
+}
+.scene-navigation .scene-arrow {
+  position: absolute;
+  inset-block-start: var(--scene-arrow-center);
+  display: grid;
+  place-items: center;
+  inline-size: var(--scene-arrow-size);
+  block-size: var(--scene-arrow-size);
+  padding: 0;
+  transform: translateY(-50%);
+  pointer-events: auto;
+}
+.scene-arrow::before {
+  content: "";
+  width: .55rem;
+  height: .55rem;
+  border: solid currentColor;
+  border-width: 2px 2px 0 0;
+}
+.scene-arrow[value="-1"] { inset-inline-end: var(--scene-arrow-inset); }
+.scene-arrow[value="1"] { inset-inline-start: var(--scene-arrow-inset); }
+.scene-arrow[value="-1"]::before { transform: translateX(.1rem) rotate(-135deg); }
+.scene-arrow[value="1"]::before { transform: translateX(-.1rem) rotate(45deg); }
+
 /* Fixed, responsive media windows: never crop source frames. */
-#physics .replay-window {
+#physics {
   --replay-caption-space: 26px;
   --replay-base-height: min(37vw, 420px, 50vh);
+}
+#physics .replay-window {
   width: 100%;
   height: var(--replay-balanced-height, var(--replay-base-height));
   min-height: 100px;
@@ -1395,7 +1469,7 @@ main .rgg-timeline .button { flex: none; width: var(--rgg-play-width); padding-i
   background: transparent;
 }
 @media (max-width: 767px) {
-  #physics .replay-window { --replay-caption-space: 20px; --replay-base-height: min(52vw, 420px, 50vh); }
+  #physics { --replay-caption-space: 20px; --replay-base-height: min(52vw, 420px, 50vh); }
   #physics .replay-controls output { min-width: 6.3rem; }
   #physics .replay-actions > button:last-child { min-width: 5.8em; }
   #editing .scene-stage .edit-video { height: min(65vw, 530px, 60vh); }
@@ -1412,27 +1486,23 @@ main .rgg-timeline .button { flex: none; width: var(--rgg-play-width); padding-i
   :root { --regic-content-width: 617px; }
 }
 @media screen and (min-width: 1200px) {
-  :root { --regic-content-width: clamp(750px, 47.1vw, 1200px); }
+  :root { --regic-content-width: 55vw; }
 }
 
 /* Compact replay layout for shorter displays. */
 @media screen and (min-width: 768px) and (max-height: 900px) {
   #physics {
     --physics-ui-reserve: 480px;
+    --replay-caption-space: 22px;
+    --replay-base-height: max(140px, min(37vw, 420px, calc(100vh - var(--physics-ui-reserve))));
     padding-block-start: 1rem;
   }
   #physics .section-header { margin-bottom: .7rem; }
   #physics .section-header::before { margin-bottom: .35rem; }
   #physics .section-header .title { font-size: clamp(1.5rem, 2.5vw, 2rem); margin-bottom: .3rem; }
   #physics .section-summary { font-size: .9rem; line-height: 1.4; }
-  #physics .replay-window {
-    --replay-base-height: max(140px, min(37vw, 420px, calc(100vh - var(--physics-ui-reserve))));
-  }
   @supports (height: 100dvh) {
-    #physics .replay-window { --replay-base-height: max(140px, min(37vw, 420px, calc(100dvh - var(--physics-ui-reserve)))); }
-  }
-  #physics .replay-window {
-    --replay-caption-space: 22px;
+    #physics { --replay-base-height: max(140px, min(37vw, 420px, calc(100dvh - var(--physics-ui-reserve)))); }
   }
   #physics .replay-controls { margin-top: .35rem; min-height: 1.9rem; }
   #physics .replay-controls .button { min-height: 1.9rem; }
@@ -1779,8 +1849,12 @@ main .rgg-timeline .button { flex: none; width: var(--rgg-play-width); padding-i
       </header>
       <div class="scene-stage" id="physics-examples">
         <p class="pending" id="front-pending">Replay videos pending.</p>
+        <div id="physics-scene-navigation" class="scene-navigation" role="group" aria-label="Physics replay scene navigation" hidden>
+          <button type="button" class="button scene-arrow" value="-1" aria-label="Previous replay scene"></button>
+          <button type="button" class="button scene-arrow" value="1" aria-label="Next replay scene"></button>
+        </div>
       </div>
-      <div id="physics-metrics-stage" aria-label="Physics replay quantitative evaluation"></div>
+      <div id="physics-metrics-stage" aria-label="Physics replay per-scene quantitative comparison"></div>
       <div class="scene-tabs" id="physics-choices" aria-label="Physics replay scenes"></div>
       <noscript><p>Enable JavaScript to use the shared replay timeline.</p></noscript>
     </div></div></div>
@@ -1801,7 +1875,12 @@ main .rgg-timeline .button { flex: none; width: var(--rgg-play-width); padding-i
       <div class="tric-demos">
         <h3 class="title is-4">Point Cloud Comparisons</h3>
         <p class="tric-help" hidden>Drag to orbit, Shift-drag to pan, and scroll to zoom. Rotation resumes after 3 seconds.</p>
-        <div class="scene-stage" id="tric-scenes"></div>
+        <div class="scene-stage" id="tric-scenes">
+          <div id="tric-scene-navigation" class="scene-navigation" role="group" aria-label="TRIC comparison scene navigation" hidden>
+            <button type="button" class="button scene-arrow" value="-1" aria-label="Previous comparison scene"></button>
+            <button type="button" class="button scene-arrow" value="1" aria-label="Next comparison scene"></button>
+          </div>
+        </div>
         <p id="tric-pending" class="pending">Image layers and point clouds pending.</p>
         <div class="scene-tabs" id="tric-choices" aria-label="TRIC comparison scenes"></div>
       </div>
@@ -1826,6 +1905,32 @@ main .rgg-timeline .button { flex: none; width: var(--rgg-play-width); padding-i
                   <th scope="col" class="cloud-heading" data-method-heading="independent">Independent <span class="model-name">MoGe-3</span> + Scale</th>
                   <th scope="col" class="cloud-heading" data-method-heading="tric">TRIC on <span class="model-name">MoGe-3</span> + Scale</th>
                 </tr>
+                <tr class="tric-improvements" hidden>
+                  <td class="tric-metric-cell">
+                    <dl class="tric-metric-list">
+                      <div class="tric-metric" data-metric="fov">
+                        <dt class="tric-metric-name">ΔFoV</dt>
+                        <dd class="tric-metric-values"><span class="tric-metric-before"></span></dd>
+                      </div>
+                      <div class="tric-metric" data-metric="surface">
+                        <dt class="tric-metric-name">Common Surface Rel. Error</dt>
+                        <dd class="tric-metric-values"><span class="tric-metric-before"></span></dd>
+                      </div>
+                    </dl>
+                  </td>
+                  <td class="tric-metric-cell">
+                    <dl class="tric-metric-list">
+                      <div class="tric-metric" data-metric="fov">
+                        <dt class="tric-metric-name">ΔFoV</dt>
+                        <dd class="tric-metric-values"><strong class="tric-metric-after"></strong><span class="tric-metric-change"></span></dd>
+                      </div>
+                      <div class="tric-metric" data-metric="surface">
+                        <dt class="tric-metric-name">Common Surface Rel. Error</dt>
+                        <dd class="tric-metric-values"><strong class="tric-metric-after"></strong><span class="tric-metric-change"></span></dd>
+                      </div>
+                    </dl>
+                  </td>
+                </tr>
               </thead>
               <tbody>
                 <tr>
@@ -1849,32 +1954,6 @@ main .rgg-timeline .button { flex: none; width: var(--rgg-play-width); padding-i
                   <td class="cloud-cell"><canvas data-method="tric" data-point-colors="layer" width="480" height="360"></canvas></td>
                 </tr>
               </tbody>
-              <tfoot class="tric-improvements" aria-label="TRIC performance improvements" hidden>
-                <tr>
-                  <td class="tric-metric-label" colspan="2"><span class="tric-metric-name">ΔFoV</span></td>
-                </tr>
-                <tr data-metric="fov" aria-label="ΔFoV">
-                  <td class="tric-metric"><span class="tric-metric-before"></span></td>
-                  <td class="tric-metric">
-                    <div class="tric-metric-values">
-                      <strong class="tric-metric-after"></strong>
-                      <span class="tric-metric-change"></span>
-                    </div>
-                  </td>
-                </tr>
-                <tr>
-                  <td class="tric-metric-label" colspan="2"><span class="tric-metric-name">Common Surface Rel. Error</span></td>
-                </tr>
-                <tr data-metric="surface" aria-label="Common Surface Rel. Error">
-                  <td class="tric-metric"><span class="tric-metric-before"></span></td>
-                  <td class="tric-metric">
-                    <div class="tric-metric-values">
-                      <strong class="tric-metric-after"></strong>
-                      <span class="tric-metric-change"></span>
-                    </div>
-                  </td>
-                </tr>
-              </tfoot>
             </table>
           </div>
           <p class="tric-status pending" role="status" hidden></p>
@@ -1890,7 +1969,12 @@ main .rgg-timeline .button { flex: none; width: var(--rgg-play-width); padding-i
         <p class="section-summary">Compare object point clouds over ten RGG updates.</p>
       </header>
       
-      <div class="scene-stage" id="rgg-scenes"></div>
+      <div class="scene-stage" id="rgg-scenes">
+        <div id="rgg-scene-navigation" class="scene-navigation" role="group" aria-label="RGG object navigation" hidden>
+          <button type="button" class="button scene-arrow" value="-1" aria-label="Previous RGG object"></button>
+          <button type="button" class="button scene-arrow" value="1" aria-label="Next RGG object"></button>
+        </div>
+      </div>
 <div class="rgg-objects" id="rgg-choices" role="group" aria-label="Select an object crop"></div>
 <p class="pending" id="rgg-selected-status" role="status" hidden>The selected object crops and K=0–10 captures need to be packed from the saved RGG runs.</p>
 <style>
@@ -1999,6 +2083,13 @@ main .rgg-timeline .button { flex: none; width: var(--rgg-play-width); padding-i
 <script>
 const exampleThumbnails = JSON.parse(document.getElementById('example-thumbnails').textContent);
 
+function mountSceneArrows(navigation, count, move) {
+  navigation.hidden = count < 2;
+  for (const arrow of navigation.querySelectorAll('button')) {
+    arrow.addEventListener('click', () => move(Number(arrow.value)));
+  }
+}
+
 function mountSceneTabs(tabs, entries, initialKey) {
   tabs.setAttribute('role', 'tablist');
   let selected = -1;
@@ -2053,6 +2144,9 @@ function mountSceneTabs(tabs, entries, initialKey) {
     return button;
   });
   if (buttons.length) select(Math.max(0,entries.findIndex(entry => entry.key === initialKey)));
+  return offset => {
+    if (buttons.length > 1) select((selected + offset + buttons.length) % buttons.length);
+  };
 }
 
 (() => {
@@ -2318,11 +2412,11 @@ function mountSceneTabs(tabs, entries, initialKey) {
 
     const wrap = make('div', 'replay-metrics');
     wrap.setAttribute('role', 'region');
-    wrap.setAttribute('aria-label', scene.name + ' quantitative evaluation');
+    wrap.setAttribute('aria-label', scene.name + ' quantitative comparison');
     wrap.tabIndex = 0;
     const table = make('table');
     const caption = make('caption');
-    caption.append(make('span', 'metric-caption', 'Quantitative Evaluation'));
+    caption.append(make('span', 'metric-caption', 'Quantitative Comparison (Per-Scene)'));
     const header = make('thead'), heading = make('tr'), body = make('tbody');
     const headerColumns = [['Model', null], ...columns];
     for (const [text, unit] of headerColumns) {
@@ -2599,6 +2693,7 @@ function mountSceneTabs(tabs, entries, initialKey) {
     viewport: panel.querySelector('.replay-window'),
     metrics: panel.replayMetricPanel
   })).filter(item => item.viewport && item.metrics);
+
   function balanceReplayHeights() {
     const baseline = reference.getBoundingClientRect().height;
     if (!baseline || !replayLayouts.length) return;
@@ -2616,7 +2711,8 @@ function mountSceneTabs(tabs, entries, initialKey) {
         viewport.style.setProperty('--replay-balanced-height', height);
     }
   }
-  mountSceneTabs(document.getElementById('physics-choices'), physicsExamples);
+  const moveReplay = mountSceneTabs(document.getElementById('physics-choices'), physicsExamples);
+  mountSceneArrows(document.getElementById('physics-scene-navigation'), physicsExamples.length, moveReplay);
   balanceReplayHeights();
   if ('ResizeObserver' in window) {
     const layoutObserver = new ResizeObserver(balanceReplayHeights);
@@ -3226,12 +3322,12 @@ function mountSceneTabs(tabs, entries, initialKey) {
 
     const summary = row.querySelector('.tric-improvements');
     for (const [index, key, digits, unit] of [[0, 'fov', 3, '°'], [1, 'surface', 4, '']]) {
-      const metric = summary.querySelector('[data-metric="' + key + '"]');
+      const metric = '[data-metric="' + key + '"]';
       const before = independent[index], after = tric[index];
-      metric.querySelector('.tric-metric-before').textContent = before.toFixed(digits) + unit;
-      metric.querySelector('.tric-metric-after').textContent = after.toFixed(digits) + unit;
+      summary.querySelector(metric + ' .tric-metric-before').textContent = before.toFixed(digits) + unit;
+      summary.querySelector(metric + ' .tric-metric-after').textContent = after.toFixed(digits) + unit;
 
-      const change = metric.querySelector('.tric-metric-change');
+      const change = summary.querySelector(metric + ' .tric-metric-change');
       if (before === after) {
         change.textContent = '0.0%';
       } else {
@@ -3684,7 +3780,8 @@ function mountSceneTabs(tabs, entries, initialKey) {
     }
   }
   if (gallery) {
-    mountSceneTabs(byId('tric-choices'), tricExamples);
+    const moveScene = mountSceneTabs(byId('tric-choices'), tricExamples);
+    mountSceneArrows(byId('tric-scene-navigation'), tricExamples.length, moveScene);
     byId('tric-pending').hidden = true;
     document.querySelector('.tric-help').hidden = false;
   }
@@ -4002,6 +4099,9 @@ window.rggEndpointCube = function (cube, before, after, erosionCounts) {
     strip.append(button);
   }
   select(0);
+  mountSceneArrows(byId('rgg-scene-navigation'), data.length, offset => {
+    select((active + offset + data.length) % data.length);
+  });
 })();
 </script>
 <script>
