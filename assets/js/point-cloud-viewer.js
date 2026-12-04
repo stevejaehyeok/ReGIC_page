@@ -822,8 +822,9 @@
       canvas.classList.add('interactive');
       canvas.setAttribute('aria-description', 'Arrow keys orbit. Plus and minus zoom. Zero resets the shared view.');
       function pan(dx, dy) {
-        const height = Math.max(1, canvas.clientHeight);
-        const unit = 2 * camera.distance / (lens(canvas.clientWidth / height) * height);
+        const box = canvas.getBoundingClientRect();
+        const height = Math.max(1, box.height);
+        const unit = 2 * camera.distance / (lens(box.width / height) * height);
         camera.panX += dx * unit; camera.panY -= dy * unit;
       }
       function twoTouches() {
@@ -985,7 +986,7 @@
   const visibilityObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
     for (const e of entries) rows.get(e.target)?.setVisible(e.isIntersecting && !e.target.hidden);
   }) : null;
-  if (!sizeObserver) window.addEventListener('resize', refreshAll);
+  window.addEventListener('resize', refreshAll, {passive: true});
   const observe = row => {
     sizeObserver?.observe(row);
     if (visibilityObserver) visibilityObserver.observe(row);

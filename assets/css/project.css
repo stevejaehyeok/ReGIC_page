@@ -20,7 +20,10 @@ li {
   --regic-blue: #064dc0;
   --regic-cyan: #08D5F2;
   --regic-line: #c8dcef;
-  --regic-content-width: 94vw;
+  --regic-vw: 1vw;
+  --regic-vh: 1vh;
+  --regic-dvh: 1dvh;
+  --regic-content-width: calc(94 * var(--regic-vw));
   --regic-mist: #edf3ff;
   --regic-text-cyan: #00768F;
   --regic-gradient: linear-gradient(to right, var(--regic-navy), #076bd4 48%, var(--regic-cyan) 100%);
@@ -30,9 +33,8 @@ li {
   --viewer-rule: #aab9cd;
   --regic-button-gradient: linear-gradient(110deg, var(--regic-navy), #1457c5 55%, #007b99);
   --regic-tint-gradient: linear-gradient(105deg, var(--regic-mist), #e8fbfe);
-  --regic-copy-size: clamp(1.03125rem, calc(1rem + .16vw), 1.125rem);
 }
-body { font-size: var(--regic-copy-size); }
+body { font-size: 16.5px; }
 :is(.paper-resources .button, main .button, .cloud-filter-tools button) {
   --control-fill: var(--regic-button-gradient);
   --control-ink: #fff;
@@ -84,17 +86,17 @@ main .button.is-small { height: auto; min-height: 2.1rem; padding: .34em .92em; 
   left: 50%;
   transform: translateX(-50%);
   width: max-content;
-  max-width: calc(100vw - 3rem);
+  max-width: calc(100 * var(--regic-vw) - 3rem);
   margin: 0 0 1.5rem;
 }
 .paper-header .publication-title > span { display: block; }
-main > .section { padding-block: clamp(2rem, 4.5vw, 3.5rem) clamp(3rem, 6vw, 5rem); }
+main > .section { padding-block: clamp(2rem, calc(4.5 * var(--regic-vw)), 3.5rem) clamp(3rem, calc(6 * var(--regic-vw)), 5rem); }
 main > .section > .container.is-max-desktop { width: 100%; max-width: var(--regic-content-width); }
 main > #editing { background-color: #fbfcff; }
 main > #physics { background-color: #f1f6ff; }
 main > #tric { background-color: #f3fbfc; }
 main > #rgg { background-color: #f6f7ff; }
-.section-header { margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
+.section-header { margin-bottom: clamp(1.5rem, calc(3 * var(--regic-vw)), 2.25rem); }
 .section-header::before {
   content: "";
   display: block;
@@ -107,7 +109,7 @@ main > #rgg { background-color: #f6f7ff; }
 .section-header .title {
   margin: 0 0 .45rem;
   color: var(--regic-navy);
-  font-size: clamp(1.55rem, 3vw, 2.25rem);
+  font-size: clamp(1.55rem, calc(3 * var(--regic-vw)), 2.25rem);
 }
 main .title, .tric-metric-name { width: fit-content; max-width: 100%; }
 .section-header .title,
@@ -169,8 +171,8 @@ main h3.title, .layer-panel .tric-options .title, .tric-improvements .tric-metri
 }
 .replay-metrics table {
   --metric-corner-radius: .7rem;
-  width: 100%;
-  min-width: 43rem;
+  width: fit-content;
+  margin-inline: auto;
   border: 0;
   border-collapse: separate;
   border-spacing: 0;
@@ -184,26 +186,24 @@ main h3.title, .layer-panel .tric-options .title, .tric-improvements .tric-metri
   line-height: 1.3;
   font-variant-numeric: tabular-nums;
 }
-.replay-metrics caption {
-  caption-side: top;
+.replay-metrics .metric-caption {
+  width: fit-content;
+  margin: 0 0 .65rem;
   text-align: left;
   color: var(--regic-navy);
-  font-size: clamp(1.3rem, 2vw, 1.6rem);
+  font-size: clamp(1.3rem, calc(2 * var(--regic-vw)), 1.6rem);
   font-weight: 800;
-  padding-bottom: .65rem;
 }
-.replay-metrics .metric-caption { display: inline-block; }
-.replay-metrics th, .replay-metrics td {
-  padding: .48rem .6rem;
-  text-align: center;
-}
+.replay-metrics :is(th, td) { padding: .48rem .6rem; }
+.replay-metrics tr > :not(:first-child) { text-align: center; }
 .replay-metrics tbody tr > * { border-top: 1px solid var(--regic-line); }
 .replay-metrics thead th {
+  background-color: #f3f3f3;
   color: var(--regic-navy);
   font-weight: 800;
   vertical-align: bottom;
 }
-.replay-metrics th:first-child { text-align: left; white-space: nowrap; }
+.replay-metrics tr > :first-child { text-align: left; white-space: nowrap; }
 .replay-metrics tbody th { font-weight: 500; }
 .replay-metrics thead tr:first-child > :first-child { border-start-start-radius: var(--metric-corner-radius); }
 .replay-metrics thead tr:first-child > :last-child { border-start-end-radius: var(--metric-corner-radius); }
@@ -238,7 +238,7 @@ main h3.title, .layer-panel .tric-options .title, .tric-improvements .tric-metri
   background: #edf3fb;
   color: #142c56;
   text-align: center;
-  font-size: clamp(.82rem, 1.65vw, 1.13rem);
+  font-size: clamp(.82rem, calc(1.65 * var(--regic-vw)), 1.13rem);
   font-weight: 700;
   line-height: 1.35;
 }
@@ -252,7 +252,7 @@ main h3.title, .layer-panel .tric-options .title, .tric-improvements .tric-metri
   display: flex;
   flex-wrap: nowrap;
   justify-content: center;
-  gap: clamp(.2rem, .7vw, .55rem);
+  gap: clamp(.2rem, calc(.7 * var(--regic-vw)), .55rem);
   padding: .25rem .25rem .55rem;
 }
 .scene-tabs { margin-top: 1.1rem; }
@@ -260,16 +260,16 @@ main h3.title, .layer-panel .tric-options .title, .tric-improvements .tric-metri
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  flex: 0 1 clamp(9.75rem, 17.25vw, 13.5rem);
+  flex: 0 1 clamp(9.75rem, calc(17.25 * var(--regic-vw)), 13.5rem);
   min-width: 0;
-  padding: clamp(.1rem, .32vw, .22rem) clamp(.1rem, .32vw, .22rem) .35rem;
+  padding: clamp(.1rem, calc(.32 * var(--regic-vw)), .22rem) clamp(.1rem, calc(.32 * var(--regic-vw)), .22rem) .35rem;
   border: 2px solid var(--control-outline);
   border-radius: .65rem;
   background: #fff padding-box;
   color: #344258;
   box-shadow: 0 1px 4px rgb(0 32 92 / 12%);
   font: inherit;
-  font-size: clamp(.65rem, 1.35vw, .9rem);
+  font-size: clamp(.65rem, calc(1.35 * var(--regic-vw)), .9rem);
   cursor: pointer;
 }
 .scene-tab img {
@@ -301,14 +301,14 @@ main h3.title, .layer-panel .tric-options .title, .tric-improvements .tric-metri
   white-space: nowrap;
 }
 .tric-point-size input {
-  width: clamp(3.5rem, 13vw, 10.5rem);
+  width: clamp(3.5rem, calc(13 * var(--regic-vw)), 10.5rem);
   margin: 0;
   accent-color: var(--regic-blue);
   cursor: ew-resize;
 }
 .tric-improvements { background: var(--regic-tint-gradient); }
 .cloud-grid .tric-metric-cell {
-  padding: .48rem clamp(.45rem, 1vw, .85rem);
+  padding: .48rem clamp(.45rem, calc(1 * var(--regic-vw)), .85rem);
   border-block-end: 1px solid var(--viewer-rule);
   vertical-align: top;
 }
@@ -325,13 +325,13 @@ main h3.title, .layer-panel .tric-options .title, .tric-improvements .tric-metri
 }
 .tric-metric-name {
   color: var(--regic-navy);
-  font-size: clamp(.75rem, 1.2vw, .95rem);
+  font-size: clamp(.75rem, calc(1.2 * var(--regic-vw)), .95rem);
   font-weight: 700;
   overflow-wrap: anywhere;
 }
 .tric-metric-before, .tric-metric-after {
   color: #34516c;
-  font-size: clamp(.85rem, 1.35vw, 1.05rem);
+  font-size: clamp(.85rem, calc(1.35 * var(--regic-vw)), 1.05rem);
   font-variant-numeric: tabular-nums;
 }
 .tric-metric-values {
@@ -348,7 +348,7 @@ main h3.title, .layer-panel .tric-options .title, .tric-improvements .tric-metri
   border-radius: 1rem;
   background: #e2ebf3;
   color: #36536e;
-  font-size: clamp(.68rem, 1vw, .85rem);
+  font-size: clamp(.68rem, calc(1 * var(--regic-vw)), .85rem);
   font-weight: 750;
   white-space: nowrap;
 }
@@ -383,7 +383,7 @@ main h3.title, .layer-panel .tric-options .title, .tric-improvements .tric-metri
 
 .cloud-cell { position: relative; min-width: 0; min-height: 0; background: #f5f5f5; }
 .cloud-filter-tools { position: absolute; top: .35rem; right: .35rem; display: flex; gap: .25rem; flex-wrap: wrap; justify-content: flex-end; max-width: calc(100% - .7rem); }
-.cloud-filter-tools button { padding: .25rem .55rem; font: 700 clamp(.62rem,1.5vw,.82rem)/1.35 system-ui,sans-serif; cursor: pointer; }
+.cloud-filter-tools button { padding: .25rem .55rem; font: 700 clamp(.62rem,calc(1.5 * var(--regic-vw)),.82rem)/1.35 system-ui,sans-serif; cursor: pointer; }
 
 .cloud-grid canvas.interactive { cursor: grab; touch-action: none; }
 .cloud-grid canvas:active { cursor: grabbing; }
@@ -391,7 +391,7 @@ main h3.title, .layer-panel .tric-options .title, .tric-improvements .tric-metri
 .layer-list { display: flex; gap: .6rem; overflow-x: auto; padding-bottom: .25rem; }
 .layer-list label { display: block; flex: none; margin: 0; font-size: .9rem; line-height: 1.25; cursor: pointer; }
 .layer-list input { vertical-align: middle; margin-right: .2rem; }
-.layer-list img { display: block; width: auto; max-width: none; height: clamp(3rem, 8vh, 5.5rem); margin-top: .15rem; border-left: 4px solid var(--layer-color); }
+.layer-list img { display: block; width: auto; max-width: none; height: clamp(3rem, calc(8 * var(--regic-vh)), 5.5rem); margin-top: .15rem; border-left: 4px solid var(--layer-color); }
 .layer-list label:has(input:not(:checked)) img { opacity: .45; }
 .tric-status { text-align: center; }
 .tric-scene:fullscreen { margin: 0; display: flex; flex-direction: column; padding: .6rem; background: white; overflow-y: auto; }
@@ -407,18 +407,18 @@ main h3.title, .layer-panel .tric-options .title, .tric-improvements .tric-metri
 .tric-scene:fullscreen .cloud-grid tr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .tric-scene:fullscreen .cloud-grid canvas { height: 100%; min-height: 0; aspect-ratio: auto; }
 @media (max-width: 767px) {
-  .replay-grid figcaption { font-size: .75rem; overflow-wrap: anywhere; }
-  .cloud-grid .cloud-heading { padding: .5rem .4rem; }
-  .cloud-grid canvas { aspect-ratio: 1; }
-  .tric-options, .tric-viewer-controls { column-gap: .5rem; }
-  .layer-list { gap: .45rem; }
-  .layer-panel .tric-options .title { font-size: 1rem; }
+  :where(html:not(.regic-reference-layout)) .replay-grid figcaption { font-size: .75rem; overflow-wrap: anywhere; }
+  :where(html:not(.regic-reference-layout)) .cloud-grid .cloud-heading { padding: .5rem .4rem; }
+  :where(html:not(.regic-reference-layout)) .cloud-grid canvas { aspect-ratio: 1; }
+  :where(html:not(.regic-reference-layout)) .tric-options, :where(html:not(.regic-reference-layout)) .tric-viewer-controls { column-gap: .5rem; }
+  :where(html:not(.regic-reference-layout)) .layer-list { gap: .45rem; }
+  :where(html:not(.regic-reference-layout)) .layer-panel .tric-options .title { font-size: 1rem; }
 }
 @media (max-width: 480px) {
-  .tric-options, .tric-viewer-controls { column-gap: .4rem; }
-  .tric-point-size { font-size: .78rem; gap: .3rem; }
-  .tric-point-size input { width: clamp(2.7rem, 13vw, 4.25rem); }
-  main .tric-fullscreen.button { font-size: .76rem; padding-inline: .6rem; }
+  :where(html:not(.regic-reference-layout)) .tric-options, :where(html:not(.regic-reference-layout)) .tric-viewer-controls { column-gap: .4rem; }
+  :where(html:not(.regic-reference-layout)) .tric-point-size { font-size: .78rem; gap: .3rem; }
+  :where(html:not(.regic-reference-layout)) .tric-point-size input { width: clamp(2.7rem, calc(13 * var(--regic-vw)), 4.25rem); }
+  :where(html:not(.regic-reference-layout)) main .tric-fullscreen.button { font-size: .76rem; padding-inline: .6rem; }
 }
 
 /* RGG viewer */
@@ -431,7 +431,7 @@ main h3.title, .layer-panel .tric-options .title, .tric-improvements .tric-metri
   flex-wrap: nowrap;
   justify-content: center;
   align-items: center;
-  gap: clamp(.3rem, 1vw, .7rem);
+  gap: clamp(.3rem, calc(1 * var(--regic-vw)), .7rem);
   text-align: start;
 }
 .rgg-method { min-width: 0; }
@@ -455,23 +455,23 @@ main h3.title, .layer-panel .tric-options .title, .tric-improvements .tric-metri
 .rgg-timeline input { flex: 1 1 0; min-width: 0; width: 100%; margin: 0; accent-color: var(--regic-blue); }
 main .rgg-timeline .button { flex: none; width: var(--rgg-play-width); padding-inline: .4rem; }
 @media (min-width: 52rem) {
-  .rgg-method { white-space: nowrap; }
+  :where(html:not(.regic-reference-layout)) .rgg-method { white-space: nowrap; }
 }
 @media (max-width: 767px) {
-  .rgg-timeline {
+  :where(html:not(.regic-reference-layout)) .rgg-timeline {
     --rgg-track-min: 2.25rem;
     --rgg-play-width: 2.65rem;
     --rgg-timeline-gap: .3rem;
     flex-basis: 7rem;
   }
-  main .rgg-timeline .button { min-height: 1.85rem; font-size: .72rem; }
+  :where(html:not(.regic-reference-layout)) main .rgg-timeline .button { min-height: 1.85rem; font-size: .72rem; }
 }
 .rgg-cell { position: relative; min-height: 0; }
 .rgg-filter.button { position: absolute; top: .4rem; right: .4rem; }
 .rgg-missing { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); color: #626e79; text-align: center; font-size: .85rem; pointer-events: none; }
 .rgg-objects { margin-top: .8rem; }
 .rgg-objects:empty { margin: 0; }
-.rgg-object { flex: 0 1 7.65rem; min-width: 0; padding: clamp(.1rem, .32vw, .2rem); font: inherit; font-size: .75rem; font-weight: 600; color: #344258; border: 2px solid var(--control-outline); border-radius: .5rem; background: #fff padding-box; box-shadow: 0 1px 4px rgb(0 32 92 / 12%); cursor: pointer; }
+.rgg-object { flex: 0 1 7.65rem; min-width: 0; padding: clamp(.1rem, calc(.32 * var(--regic-vw)), .2rem); font: inherit; font-size: .75rem; font-weight: 600; color: #344258; border: 2px solid var(--control-outline); border-radius: .5rem; background: #fff padding-box; box-shadow: 0 1px 4px rgb(0 32 92 / 12%); cursor: pointer; }
 .rgg-object img { display: block; width: 100%; aspect-ratio: 8/5; object-fit: contain; border-radius: .25rem; background: #f1f4f6; }
 .rgg-object span { display: block; padding: .12rem 0; }
 .rgg-object .rgg-thumbnail { background: #fff; border-radius: .25rem; padding: 0; overflow: hidden; }
@@ -482,7 +482,7 @@ main .rgg-timeline .button { flex: none; width: var(--rgg-play-width); padding-i
 .rgg-status { text-align: center; font-size: .85rem; }
 .rgg-scene:fullscreen .rgg-object img { max-height: 2.5rem; }
 @media (max-width: 480px) {
-  main .rgg-filter.button { right: .2rem; top: .2rem; padding: .14rem .38rem; font-size: .7rem; }
+  :where(html:not(.regic-reference-layout)) main .rgg-filter.button { right: .2rem; top: .2rem; padding: .14rem .38rem; font-size: .7rem; }
 }
 
 .rgg-trends { margin-top: 1.15rem; padding-top: .85rem; border-top: 1px solid var(--regic-line); }
@@ -495,7 +495,7 @@ main .rgg-timeline .button { flex: none; width: var(--rgg-play-width); padding-i
 .rgg-trend-csv, .rgg-pairs-csv, .rgg-boundary-csv { margin-right: 1rem; display: inline-block; margin-top: .4rem; font-size: .83rem; }
 
 /* Teaser */
-.paper-teaser { width: min(100%, 64rem); margin: clamp(1.2rem, 2.6vw, 2rem) auto 0; }
+.paper-teaser { width: min(100%, 64rem); margin: clamp(1.2rem, calc(2.6 * var(--regic-vw)), 2rem) auto 0; }
 .paper-teaser-abstract { margin: 1.7rem 0 0; text-align: left; }
 .paper-teaser-abstract > .title { margin: 0 0 .75rem; text-align: center; color: var(--regic-navy); }
 .paper-teaser-summary { margin: 0; text-align: left; color: #303843; line-height: 1.65; }
@@ -509,26 +509,23 @@ main .rgg-timeline .button { flex: none; width: var(--rgg-play-width); padding-i
 .paper-nav-divider {
   width: min(65%, 42rem);
   height: 1px;
-  margin: clamp(1.1rem, 2.2vw, 1.6rem) auto 0;
+  margin: clamp(1.1rem, calc(2.2 * var(--regic-vw)), 1.6rem) auto 0;
   border: 0;
   background: #e2e6ec;
 }
-.paper-teaser { margin-top: clamp(1rem, 2vw, 1.5rem); }
+.paper-teaser { margin-top: clamp(1rem, calc(2 * var(--regic-vw)), 1.5rem); }
 #teaser-tldr {
   margin: 0 0 1rem;
   text-align: center;
-  font-size: clamp(1.125rem, 1.6vw, 1.25rem);
+  font-size: clamp(1.125rem, calc(1.6 * var(--regic-vw)), 1.25rem);
   line-height: 1.55;
 }
 .paper-teaser-abstract {
-  width: 100%;
-  max-width: 50rem;
-  margin: clamp(2rem, 4vw, 2.75rem) auto 0;
-  padding-inline: clamp(.5rem, 1.5vw, 1rem);
+  margin: clamp(2rem, calc(4 * var(--regic-vw)), 2.75rem) min(47pt, 7%) 0;
 }
 #teaser-summary { text-align: justify; }
 @media (max-width: 767px) {
-  #teaser-summary { text-align: left; }
+  :where(html:not(.regic-reference-layout)) #teaser-summary { text-align: left; }
 }
 
 /* Replay and scene navigation */
@@ -536,12 +533,12 @@ main .rgg-timeline .button { flex: none; width: var(--rgg-play-width); padding-i
 #tric-scenes { container: tric-scenes / inline-size; }
 #rgg-scenes { container-type: inline-size; }
 .scene-navigation {
-  --scene-arrow-size: clamp(2rem, 2.7vw, 2.6rem);
-  --scene-arrow-gap: clamp(.25rem, .6vw, .65rem);
+  --scene-arrow-size: clamp(2rem, calc(2.7 * var(--regic-vw)), 2.6rem);
+  --scene-arrow-gap: clamp(.25rem, calc(.6 * var(--regic-vw)), .65rem);
   /* Anchor to the shared stage so changing the active example leaves the controls in place. */
   --scene-arrow-inset: min(
     calc(100% + var(--scene-arrow-gap)),
-    calc(50% + 50vw - var(--scene-arrow-size) - .5rem)
+    calc(50% + calc(50 * var(--regic-vw)) - var(--scene-arrow-size) - .5rem)
   );
   position: absolute;
   inset: 0;
@@ -552,14 +549,14 @@ main .rgg-timeline .button { flex: none; width: var(--rgg-play-width); padding-i
   --scene-arrow-center: calc((max(100px, var(--replay-base-height)) - var(--replay-caption-space)) / 2);
 }
 #tric-scene-navigation {
-  --scene-arrow-center: calc(37.5cqi + clamp(3rem, 8vh, 5.5rem) + 11.5rem);
+  --scene-arrow-center: calc(37.5cqi + clamp(3rem, calc(8 * var(--regic-vh)), 5.5rem) + 11.5rem);
 }
 #rgg-scene-navigation {
   --scene-arrow-center: calc(18.75cqi + 7rem);
 }
 @media (max-width: 767px) {
-  #tric-scene-navigation { --scene-arrow-center: calc(50cqi + 17rem); }
-  #rgg-scene-navigation { --scene-arrow-center: calc(25cqi + 7rem); }
+  :where(html:not(.regic-reference-layout)) #tric-scene-navigation { --scene-arrow-center: calc(50cqi + 17rem); }
+  :where(html:not(.regic-reference-layout)) #rgg-scene-navigation { --scene-arrow-center: calc(25cqi + 7rem); }
 }
 .scene-navigation .scene-arrow {
   position: absolute;
@@ -587,7 +584,7 @@ main .rgg-timeline .button { flex: none; width: var(--rgg-play-width); padding-i
 /* Fixed, responsive media windows: never crop source frames. */
 #physics {
   --replay-caption-space: 26px;
-  --replay-base-height: min(37vw, 420px, 50vh);
+  --replay-base-height: min(calc(37 * var(--regic-vw)), 420px, calc(50 * var(--regic-vh)));
 }
 #physics .replay-window {
   width: 100%;
@@ -616,57 +613,56 @@ main .rgg-timeline .button { flex: none; width: var(--rgg-play-width); padding-i
 /* Keep the editing player constant when switching between 3:2 and 16:9 demos. */
 #editing .scene-stage .edit-video {
   width: 100%;
-  height: min(54vw, 530px, 60vh);
+  height: min(calc(54 * var(--regic-vw)), 530px, calc(60 * var(--regic-vh)));
   min-height: 140px;
   object-fit: contain;
   background: transparent;
 }
 @media (max-width: 767px) {
-  #physics { --replay-caption-space: 20px; --replay-base-height: min(52vw, 420px, 50vh); }
-  #physics .replay-controls output { min-width: 6.3rem; }
-  #physics .replay-actions > button:last-child { min-width: 5.8em; }
-  #editing .scene-stage .edit-video { height: min(65vw, 530px, 60vh); }
+  :where(html:not(.regic-reference-layout)) #physics { --replay-caption-space: 20px; --replay-base-height: min(calc(52 * var(--regic-vw)), 420px, calc(50 * var(--regic-vh))); }
+  :where(html:not(.regic-reference-layout)) #physics .replay-controls output { min-width: 6.3rem; }
+  :where(html:not(.regic-reference-layout)) #physics .replay-actions > button:last-child { min-width: 5.8em; }
+  :where(html:not(.regic-reference-layout)) #editing .scene-stage .edit-video { height: min(calc(65 * var(--regic-vw)), 530px, calc(60 * var(--regic-vh))); }
 }
 
 /* Responsive content width */
 /* Keep the compact laptop widths and scale the content column on wider screens. */
 @media screen and (min-width: 768px) {
-  :root { --regic-content-width: 720px; }
-  main > .section > .container.is-max-desktop { padding-inline: 0; }
-  .replay-metrics table { min-width: min(43rem, var(--regic-content-width)); }
+  :root:not(.regic-reference-layout) { --regic-content-width: 720px; }
+  :where(html:not(.regic-reference-layout)) main > .section > .container.is-max-desktop { padding-inline: 0; }
 }
 @media screen and (min-width: 992px) {
-  :root { --regic-content-width: 617px; }
+  :root:not(.regic-reference-layout) { --regic-content-width: 617px; }
 }
 @media screen and (min-width: 1200px) {
-  :root { --regic-content-width: 55vw; }
+  :root:not(.regic-reference-layout) { --regic-content-width: calc(55 * var(--regic-vw)); }
 }
 
 /* Compact replay layout for shorter displays. */
 @media screen and (min-width: 768px) and (max-height: 900px) {
-  #physics {
+  :where(html:not(.regic-reference-layout)) #physics {
     --physics-ui-reserve: 480px;
     --replay-caption-space: 22px;
-    --replay-base-height: max(140px, min(37vw, 420px, calc(100vh - var(--physics-ui-reserve))));
+    --replay-base-height: max(140px, min(calc(37 * var(--regic-vw)), 420px, calc(100 * var(--regic-vh) - var(--physics-ui-reserve))));
     padding-block-start: 1rem;
   }
-  #physics .section-header { margin-bottom: .7rem; }
-  #physics .section-header::before { margin-bottom: .35rem; }
-  #physics .section-header .title { font-size: clamp(1.5rem, 2.5vw, 2rem); margin-bottom: .3rem; }
-  #physics .section-summary { font-size: .9rem; line-height: 1.4; }
+  :where(html:not(.regic-reference-layout)) #physics .section-header { margin-bottom: .7rem; }
+  :where(html:not(.regic-reference-layout)) #physics .section-header::before { margin-bottom: .35rem; }
+  :where(html:not(.regic-reference-layout)) #physics .section-header .title { font-size: clamp(1.5rem, calc(2.5 * var(--regic-vw)), 2rem); margin-bottom: .3rem; }
+  :where(html:not(.regic-reference-layout)) #physics .section-summary { font-size: .9rem; line-height: 1.4; }
   @supports (height: 100dvh) {
-    #physics { --replay-base-height: max(140px, min(37vw, 420px, calc(100dvh - var(--physics-ui-reserve)))); }
+    :where(html:not(.regic-reference-layout)) #physics { --replay-base-height: max(140px, min(calc(37 * var(--regic-vw)), 420px, calc(100 * var(--regic-dvh) - var(--physics-ui-reserve)))); }
   }
-  #physics .replay-controls { margin-top: .35rem; min-height: 1.9rem; }
-  #physics .replay-controls .button { min-height: 1.9rem; }
-  #physics #physics-metrics-stage .replay-metrics { margin-top: .55rem; padding-bottom: .4rem; }
-  #physics .replay-metrics table { font-size: .75rem; line-height: 1.25; }
-  #physics .replay-metrics caption { font-size: 1.15rem; padding-bottom: .35rem; }
-  #physics .replay-metrics th, #physics .replay-metrics td { padding: .2rem .35rem; }
-  #physics .replay-metrics .metric-unit { font-size: .68rem; margin-top: .08rem; }
-  #physics #physics-choices { margin-top: .4rem; padding-block: .2rem .35rem; }
-  #physics #physics-choices .scene-tab {
-    flex-basis: clamp(86px, 12vh, 112px);
+  :where(html:not(.regic-reference-layout)) #physics .replay-controls { margin-top: .35rem; min-height: 1.9rem; }
+  :where(html:not(.regic-reference-layout)) #physics .replay-controls .button { min-height: 1.9rem; }
+  :where(html:not(.regic-reference-layout)) #physics #physics-metrics-stage .replay-metrics { margin-top: .55rem; padding-bottom: .4rem; }
+  :where(html:not(.regic-reference-layout)) #physics .replay-metrics table { font-size: .75rem; line-height: 1.25; }
+  :where(html:not(.regic-reference-layout)) #physics .replay-metrics .metric-caption { font-size: 1.15rem; margin-bottom: .35rem; }
+  :where(html:not(.regic-reference-layout)) #physics .replay-metrics th, :where(html:not(.regic-reference-layout)) #physics .replay-metrics td { padding: .2rem .35rem; }
+  :where(html:not(.regic-reference-layout)) #physics .replay-metrics .metric-unit { font-size: .68rem; margin-top: .08rem; }
+  :where(html:not(.regic-reference-layout)) #physics #physics-choices { margin-top: .4rem; padding-block: .2rem .35rem; }
+  :where(html:not(.regic-reference-layout)) #physics #physics-choices .scene-tab {
+    flex-basis: clamp(86px, calc(12 * var(--regic-vh)), 112px);
     max-width: 112px;
     font-size: .75rem;
     padding-bottom: .25rem;
@@ -777,16 +773,20 @@ main .rgg-timeline .button { flex: none; width: var(--rgg-play-width); padding-i
   gap: .45rem;
   margin-top: .9rem;
 }
-.paper-resource {
-  gap: .55rem;
-  height: auto;
-  min-width: 6.4rem;
-  min-height: 2.6rem;
-  padding: .42rem 1.05rem;
-  font-size: inherit;
-  line-height: 1.35;
+.paper-resources .paper-resource {
+  gap: .5em;
+  height: 2.5em;
+  padding: calc(.5em - 1px) 1.25em;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
 }
-.paper-resource svg { width: 1.05em; height: 1.05em; flex: none; }
+.paper-resource > :first-child {
+  flex: none;
+  width: 1em;
+  height: 1em;
+  margin-inline-start: calc(-.25em - 1px);
+}
 .paper-header .publication-authors a:focus-visible {
   outline: 2px solid var(--regic-blue);
   outline-offset: 3px;
@@ -808,7 +808,7 @@ main .rgg-timeline .button { flex: none; width: var(--rgg-play-width); padding-i
 .bibtex-status { margin: 0; color: #454545; font-size: .9rem; }
 .bibtex-entry {
   margin: 0;
-  padding: clamp(.9rem, 2.5vw, 1.35rem);
+  padding: clamp(.9rem, calc(2.5 * var(--regic-vw)), 1.35rem);
   border: 1px solid var(--regic-line);
   border-radius: .6rem;
   background: #f6f8fc;
@@ -828,3 +828,23 @@ main .rgg-timeline .button { flex: none; width: var(--rgg-play-width); padding-i
 #rgg-choices .rgg-object img { aspect-ratio: 1; }
   .rgg-selected-scene .layer-list[hidden] { display: none; }
   .rgg-selected-scene.rgg-black-background .cloud-grid canvas { background: #000; }
+
+/* Keep desktop composition at the 1728 × 1117 reference layout.
+   A single zoom on the body scales type, media, and spacing together. */
+@media screen {
+  html.regic-reference-layout {
+    --regic-vw: 17.28px;
+    --regic-vh: 11.17px;
+    --regic-dvh: 11.17px;
+    --regic-content-width: calc(55 * var(--regic-vw));
+    overflow-x: auto;
+  }
+  .regic-reference-layout body {
+    min-width: 1200px;
+    zoom: var(--regic-layout-scale, 1);
+  }
+  .regic-reference-layout .columns:not(.is-desktop) { display: flex; }
+  .regic-reference-layout main > .section > .container.is-max-desktop { padding-inline: 0; }
+  .regic-reference-layout .footer .container { max-width: 1344px; }
+  .regic-reference-layout .footer .column.is-8 { flex: none; width: 892px; }
+}

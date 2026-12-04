@@ -254,9 +254,9 @@
     wrap.setAttribute('role', 'region');
     wrap.setAttribute('aria-label', scene.name + ' quantitative comparison');
     wrap.tabIndex = 0;
+    const title = make('h3', 'metric-caption', 'Quantitative Comparison (Per-Scene)');
     const table = make('table');
-    const caption = make('caption');
-    caption.append(make('span', 'metric-caption', 'Quantitative Comparison (Per-Scene)'));
+    table.setAttribute('aria-label', title.textContent);
     const header = make('thead'), heading = make('tr'), body = make('tbody');
     const headerColumns = [['Model', null], ...columns];
     for (const [text, unit] of headerColumns) {
@@ -287,8 +287,8 @@
       });
       body.append(row);
     });
-    table.append(caption, header, body);
-    wrap.append(table);
+    table.append(header, body);
+    wrap.append(title, table);
     article.append(wrap);
   }
 
@@ -528,10 +528,11 @@
   })).filter(item => item.viewport && item.metrics);
 
   function balanceReplayHeights() {
-    const baseline = reference.getBoundingClientRect().height;
+    const scale = Number(getComputedStyle(document.body).zoom) || 1;
+    const baseline = reference.getBoundingClientRect().height / scale;
     if (!baseline || !replayLayouts.length) return;
     const sizes = replayLayouts.map(item => ({
-      ...item, tableHeight: item.metrics.getBoundingClientRect().height
+      ...item, tableHeight: item.metrics.getBoundingClientRect().height / scale
     }));
     const regular = sizes.filter(item => !item.front);
     const referenceTable = Math.max(0, ...(regular.length ? regular : sizes).map(item => item.tableHeight));
