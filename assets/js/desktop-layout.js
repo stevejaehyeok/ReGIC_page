@@ -2,17 +2,21 @@
   'use strict';
 
   const referenceWidth = 1728;
+  const referenceHeight = 1117;
   const root = document.documentElement;
   const desktopPointer = window.matchMedia('(hover: hover) and (pointer: fine)');
 
   function updateLayout() {
-    // Chrome page zoom changes the viewport width, while the desktop window
-    // bounds provide the 100% reference for how much the composition should scale.
+    // Use desktop window bounds to keep the site scale independent of Chrome page zoom.
     const windowWidth = window.outerWidth || window.innerWidth;
+    const windowHeight = window.outerHeight || window.innerHeight;
     const useReferenceLayout = desktopPointer.matches && windowWidth >= 769;
     root.classList.toggle('regic-reference-layout', useReferenceLayout);
     if (useReferenceLayout) {
-      root.style.setProperty('--regic-layout-scale', String(windowWidth / referenceWidth));
+      const scale = windowWidth > windowHeight
+        ? windowHeight / referenceHeight
+        : windowWidth / referenceWidth;
+      root.style.setProperty('--regic-layout-scale', String(scale));
     } else {
       root.style.removeProperty('--regic-layout-scale');
     }

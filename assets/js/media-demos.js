@@ -253,8 +253,8 @@
     const wrap = make('div', 'replay-metrics');
     wrap.setAttribute('role', 'region');
     wrap.setAttribute('aria-label', scene.name + ' quantitative comparison');
-    wrap.tabIndex = 0;
     const title = make('h3', 'metric-caption', 'Quantitative Comparison (Per-Scene)');
+    const frame = make('div', 'replay-table-frame');
     const table = make('table');
     table.setAttribute('aria-label', title.textContent);
     const header = make('thead'), heading = make('tr'), body = make('tbody');
@@ -288,7 +288,8 @@
       body.append(row);
     });
     table.append(header, body);
-    wrap.append(title, table);
+    frame.append(table);
+    wrap.append(title, frame);
     article.append(wrap);
   }
 
@@ -521,16 +522,35 @@
   reference.setAttribute('aria-hidden', 'true');
   const metricStage = document.getElementById('physics-metrics-stage');
   metricStage.append(reference);
+  const replayTableFrames = [...metricStage.querySelectorAll('.replay-table-frame')];
   const replayLayouts = physicsExamples.map(({key, panel}) => ({
     front: key.startsWith('physics_3d_front/'),
     viewport: panel.querySelector('.replay-window'),
     metrics: panel.replayMetricPanel
   })).filter(item => item.viewport && item.metrics);
 
+  function fitReplayTables() {
+    const availableWidth = parseFloat(getComputedStyle(metricStage).width);
+    if (!availableWidth) return;
+    // Measure the untransformed table, then reserve only the scaled height.
+    const sizes = replayTableFrames.map(frame => {
+      const tableStyle = getComputedStyle(frame.firstElementChild);
+      const scale = Math.min(1, availableWidth / parseFloat(tableStyle.width));
+      return {frame, scale: String(scale), height: `${parseFloat(tableStyle.height) * scale}px`};
+    });
+    for (const {frame, scale, height} of sizes) {
+      if (frame.style.getPropertyValue('--replay-table-scale') !== scale)
+        frame.style.setProperty('--replay-table-scale', scale);
+      if (frame.style.getPropertyValue('--replay-table-height') !== height)
+        frame.style.setProperty('--replay-table-height', height);
+    }
+  }
+
   function balanceReplayHeights() {
     const scale = Number(getComputedStyle(document.body).zoom) || 1;
     const baseline = reference.getBoundingClientRect().height / scale;
     if (!baseline || !replayLayouts.length) return;
+    fitReplayTables();
     const sizes = replayLayouts.map(item => ({
       ...item, tableHeight: item.metrics.getBoundingClientRect().height / scale
     }));

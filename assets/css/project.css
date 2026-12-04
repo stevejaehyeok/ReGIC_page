@@ -71,8 +71,7 @@ body { font-size: 16.5px; }
 @media (prefers-reduced-motion: reduce) {
   :is(.paper-resources .button, main .button, .cloud-filter-tools button, .scene-tab, .rgg-object) { transition: none; }
 }
-:is(.paper-resources .button, main .button, .cloud-filter-tools button, .scene-tab, .rgg-object):focus-visible,
-.replay-metrics:focus-visible { outline: 2px solid var(--regic-blue); outline-offset: 3px; }
+:is(.paper-resources .button, main .button, .cloud-filter-tools button, .scene-tab, .rgg-object):focus-visible { outline: 2px solid var(--regic-blue); outline-offset: 3px; }
 main .button.is-small { height: auto; min-height: 2.1rem; padding: .34em .92em; font-size: .84rem; }
 .paper-header { max-width: var(--regic-content-width); margin-inline: auto; }
 .paper-header .column { min-width: 0; }
@@ -167,12 +166,21 @@ main h3.title, .layer-panel .tric-options .title, .tric-improvements .tric-metri
 .replay-metrics {
   margin: 1.35rem -.95rem 0;
   padding: 0 .95rem 1.1rem;
-  overflow-x: auto;
+}
+.replay-table-frame {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  height: var(--replay-table-height, auto);
+  overflow: clip;
+  overflow-clip-margin: .95rem;
 }
 .replay-metrics table {
   --metric-corner-radius: .7rem;
-  width: fit-content;
-  margin-inline: auto;
+  flex: none;
+  width: max-content;
+  transform: scale(var(--replay-table-scale, 1));
+  transform-origin: top center;
   border: 0;
   border-collapse: separate;
   border-spacing: 0;
@@ -524,9 +532,6 @@ main .rgg-timeline .button { flex: none; width: var(--rgg-play-width); padding-i
   margin: clamp(2rem, calc(4 * var(--regic-vw)), 2.75rem) min(58.5pt, 9%) 0;
 }
 #teaser-summary { text-align: justify; }
-@media (max-width: 767px) {
-  :where(html:not(.regic-reference-layout)) #teaser-summary { text-align: left; }
-}
 
 /* Replay and scene navigation */
 #physics-examples, #tric-scenes, #rgg-scenes { position: relative; }
@@ -656,10 +661,7 @@ main .rgg-timeline .button { flex: none; width: var(--rgg-play-width); padding-i
   :where(html:not(.regic-reference-layout)) #physics .replay-controls { margin-top: .35rem; min-height: 1.9rem; }
   :where(html:not(.regic-reference-layout)) #physics .replay-controls .button { min-height: 1.9rem; }
   :where(html:not(.regic-reference-layout)) #physics #physics-metrics-stage .replay-metrics { margin-top: .55rem; padding-bottom: .4rem; }
-  :where(html:not(.regic-reference-layout)) #physics .replay-metrics table { font-size: .75rem; line-height: 1.25; }
   :where(html:not(.regic-reference-layout)) #physics .replay-metrics .metric-caption { font-size: 1.15rem; margin-bottom: .35rem; }
-  :where(html:not(.regic-reference-layout)) #physics .replay-metrics th, :where(html:not(.regic-reference-layout)) #physics .replay-metrics td { padding: .2rem .35rem; }
-  :where(html:not(.regic-reference-layout)) #physics .replay-metrics .metric-unit { font-size: .68rem; margin-top: .08rem; }
   :where(html:not(.regic-reference-layout)) #physics #physics-choices { margin-top: .4rem; padding-block: .2rem .35rem; }
   :where(html:not(.regic-reference-layout)) #physics #physics-choices .scene-tab {
     flex-basis: clamp(86px, calc(12 * var(--regic-vh)), 112px);
@@ -670,10 +672,9 @@ main .rgg-timeline .button { flex: none; width: var(--rgg-play-width); padding-i
 }
 
 /* Replay metrics layout */
-/* Keep the visible table at its natural height. Inactive tables remain
-   measurable, but do not reserve any vertical space. */
+/* Inactive tables remain measurable without reserving vertical space. */
 #physics { overflow-anchor: none; }
-#physics #physics-metrics-stage { position: relative; }
+#physics-metrics-stage { position: relative; }
 #physics #physics-metrics-stage > .physics-metric-panel {
   display: flow-root;
   min-width: 0;
