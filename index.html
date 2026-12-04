@@ -623,7 +623,6 @@ li {
   --regic-text-cyan: #00768F;
   --regic-gradient: linear-gradient(to right, var(--regic-navy), #076bd4 48%, var(--regic-cyan) 100%);
   --regic-text-gradient: linear-gradient(to right, var(--regic-navy), #076bd4 55%, var(--regic-text-cyan));
-  --regic-title-gradient: linear-gradient(to right, #000, var(--regic-navy) 29%, #076bd4 64%, var(--regic-text-cyan));
   --control-outline: #7387a8;
   --control-active-outline: #143c82;
   --viewer-rule: #aab9cd;
@@ -678,17 +677,7 @@ main .button.is-small { height: auto; min-height: 2.1rem; padding: .34em .92em; 
   margin: 0 auto .4rem;
 }
 .paper-logo { display: block; width: 100%; height: auto; }
-.paper-title {
-  margin: 0;
-  color: #000;
-  font-size: var(--paper-title-size, clamp(1.375rem, 2.65vw, 2.125rem));
-  font-weight: 600;
-}
-.paper-title-line { display: block; width: fit-content; max-width: 100%; margin-inline: auto; text-wrap: balance; }
-@media (min-width: 48rem) {
-  .paper-title-line { text-wrap: nowrap; white-space: nowrap; }
-}
-.paper-title strong { color: inherit; font-weight: 800; }
+.paper-header .publication-title { margin: 0 0 1.5rem; }
 main > .section { padding-block: clamp(2rem, 4.5vw, 3.5rem) clamp(3rem, 6vw, 5rem); }
 main > .section > .container.is-max-desktop { width: 100%; max-width: var(--regic-content-width); }
 main > #editing { background-color: #fbfcff; }
@@ -711,23 +700,22 @@ main > #rgg { background-color: #f6f7ff; }
   font-size: clamp(1.55rem, 3vw, 2.25rem);
 }
 main .title, .tric-metric-name { width: fit-content; max-width: 100%; }
-.paper-title-line, .section-header .title,
+.section-header .title,
 main h3.title, .layer-panel .tric-options .title, .tric-improvements .tric-metric-name, .metric-caption {
   line-height: 1.25;
   padding-block: .02em .13em;
 }
 @supports (background-clip: text) or (-webkit-background-clip: text) {
-  .paper-title-line, main .title:not(.walkthrough-title), .section-header .title,
+  main .title:not(.walkthrough-title), .section-header .title,
   .walkthrough-title-text, .tric-improvements .tric-metric-name, .metric-caption {
     background-image: var(--regic-text-gradient);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
-  .paper-title-line { background-image: var(--regic-title-gradient); }
 }
 @media (forced-colors: active) {
-  .paper-title-line, main .title:not(.walkthrough-title), .section-header .title,
+  main .title:not(.walkthrough-title), .section-header .title,
   .walkthrough-title-text, .tric-improvements .tric-metric-name, .metric-caption {
     background-image: none;
     color: CanvasText;
@@ -1605,19 +1593,18 @@ main .rgg-timeline .button { flex: none; width: var(--rgg-play-width); padding-i
 }
 </style>
 <style>
-.paper-authors, .paper-affiliation { font-size: clamp(1.08rem, 2vw, 1.35rem); }
-.paper-authors {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  column-gap: .35em;
-  margin: 1.05rem 0 .12rem;
-  font-weight: 600;
+.paper-header .publication-authors {
+  font: 400 1.25rem/1.5 'Google Sans', sans-serif;
+  color: #4a4a4a;
 }
-.paper-authors a { color: var(--regic-blue); }
-.paper-authors a:hover { text-decoration: underline; }
-.paper-affiliation { margin: 0; color: #454545; font-weight: 500; }
-.paper-correspondence { margin: .25rem 0 0; color: #454545; font-size: .9rem; }
+.paper-header .publication-authors .author-block { display: inline-block; }
+.paper-header .publication-authors a { color: hsl(204, 86%, 53%); }
+.paper-header .publication-authors a:hover { text-decoration: underline; }
+.paper-correspondence {
+  margin: .25rem 0 0;
+  color: #4a4a4a;
+  font: 400 .9rem/1.5 'Google Sans', sans-serif;
+}
 .paper-resources {
   display: flex;
   flex-wrap: wrap;
@@ -1635,7 +1622,7 @@ main .rgg-timeline .button { flex: none; width: var(--rgg-play-width); padding-i
   line-height: 1.35;
 }
 .paper-resource svg { width: 1.05em; height: 1.05em; flex: none; }
-.paper-authors a:focus-visible {
+.paper-header .publication-authors a:focus-visible {
   outline: 2px solid var(--regic-blue);
   outline-offset: 3px;
 }
@@ -1680,17 +1667,14 @@ main .rgg-timeline .button { flex: none; width: var(--rgg-play-width); padding-i
       <div class="columns is-centered">
         <div class="column has-text-centered">
           <div class="paper-brand">
-            <img class="paper-logo" src="./assets/logo.png" width="2176" height="723" alt="">
+            <img class="paper-logo" src="./assets/logo.png" width="2176" height="723" alt="ReGIC">
           </div>
-          <h1 class="publication-title paper-title">
-            <span class="paper-title-line"><strong>ReGIC</strong>: Reciprocal Geometry Guidance with Image-Layer Coupling</span>
-            <span class="paper-title-line">for Physically Stable Single-Image Amodal Scene Reconstruction</span>
-          </h1>
-          <p class="paper-authors">
-            <span><a rel="author" href="https://stevejaehyeok.github.io/">Jaehyeok Kim</a>,</span>
-            <span><a rel="author" href="https://www.danxurgb.net/" aria-describedby="paper-correspondence">Dan Xu<sup aria-hidden="true">*</sup></a></span>
-          </p>
-          <p class="paper-affiliation">The Hong Kong University of Science and Technology (HKUST)</p>
+          <h1 class="title is-2 publication-title">Reciprocal Geometry Guidance with Image-Layer Coupling for Physically Stable Single-Image Amodal Scene Reconstruction</h1>
+          <div class="publication-authors">
+            <span class="author-block"><a rel="author" href="https://stevejaehyeok.github.io/">Jaehyeok Kim</a></span>&nbsp;&nbsp;&nbsp;&nbsp;
+            <span class="author-block"><a rel="author" href="https://www.danxurgb.net/" aria-describedby="paper-correspondence">Dan Xu</a><sup aria-hidden="true">*</sup></span>
+          </div>
+          <div class="publication-authors">The Hong Kong University of Science and Technology (HKUST)</div>
           <p class="paper-correspondence" id="paper-correspondence"><span aria-hidden="true"><sup>*</sup></span>Corresponding author</p>
           <nav class="paper-resources" aria-label="Research resources">
             <a class="button paper-resource" href="./assets/ReGIC.pdf" target="_blank" rel="noopener noreferrer">
@@ -1737,42 +1721,6 @@ main .rgg-timeline .button { flex: none; width: var(--rgg-play-width); padding-i
     </div>
   </div>
 </header>
-<script>
-(() => {
-  const title = document.querySelector('.paper-title');
-  const lines = [...title.children];
-  const range = document.createRange();
-  const desktop = window.matchMedia('(min-width: 48rem)');
-  let previousWidth = -1;
-
-  function fitTitle(fontChanged = false) {
-    const width = title.clientWidth;
-    if (width === previousWidth && !fontChanged) return;
-    previousWidth = width;
-    if (!desktop.matches || width <= 1) {
-      title.style.removeProperty('--paper-title-size');
-      return;
-    }
-    const fontSize = parseFloat(getComputedStyle(title).fontSize);
-    const widest = Math.max(...lines.map(line => {
-      range.selectNodeContents(line);
-      return range.getBoundingClientRect().width;
-    }));
-    if (widest > 0 && fontSize > 0) {
-      const fitted = Math.floor((width - 1) * fontSize / widest * 100) / 100;
-      title.style.setProperty('--paper-title-size', fitted + 'px');
-    }
-  }
-
-  fitTitle();
-  if (typeof ResizeObserver === 'function') {
-    new ResizeObserver(() => fitTitle()).observe(title);
-  } else {
-    window.addEventListener('resize', () => fitTitle(), {passive:true});
-  }
-  document.fonts?.ready.then(() => fitTitle(true));
-})();
-</script>
 <main>
   <section class="section" id="editing" aria-labelledby="editing-title">
     <div class="container is-max-desktop"><div class="columns is-centered"><div class="column is-full-width">
