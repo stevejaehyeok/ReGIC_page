@@ -521,7 +521,7 @@ main .rgg-timeline .button { flex: none; width: var(--rgg-play-width); padding-i
   line-height: 1.55;
 }
 .paper-teaser-abstract {
-  margin: clamp(2rem, calc(4 * var(--regic-vw)), 2.75rem) min(47pt, 7%) 0;
+  margin: clamp(2rem, calc(4 * var(--regic-vw)), 2.75rem) min(58.5pt, 9%) 0;
 }
 #teaser-summary { text-align: justify; }
 @media (max-width: 767px) {
@@ -778,14 +778,18 @@ main .rgg-timeline .button { flex: none; width: var(--rgg-play-width); padding-i
   height: 2.5em;
   padding: calc(.5em - 1px) 1.25em;
   font-size: 1rem;
-  font-weight: 400;
-  line-height: 1.5;
+  line-height: 1.35;
 }
 .paper-resource > :first-child {
   flex: none;
   width: 1em;
   height: 1em;
   margin-inline-start: calc(-.25em - 1px);
+}
+.paper-resource > span[aria-hidden="true"] {
+  display: grid;
+  place-items: center;
+  line-height: 1;
 }
 .paper-header .publication-authors a:focus-visible {
   outline: 2px solid var(--regic-blue);
