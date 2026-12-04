@@ -232,14 +232,6 @@
     figure.append(caption);
   }
 
-  function metricColor(rank) {
-    const palette = [[216, 240, 221], [252, 247, 225], [249, 221, 224]];
-    const segment = rank <= .5 ? 0 : 1;
-    const weight = 2 * rank - segment;
-    const start = palette[segment], end = palette[segment + 1];
-    return 'rgb(' + start.map((channel, i) => Math.round(channel + weight * (end[i] - channel))).join(',') + ')';
-  }
-
   function addReplayMetrics(article, scene, scores) {
     const columns = [
       ['Source IoU ↑', '%', 100, 2, -1],
@@ -285,8 +277,6 @@
         const ranked = ranks[i];
         if (value !== null && ranked.length > 1) {
           const place = ranked.indexOf(value);
-          const last = ranked.length - 1;
-          cell.style.backgroundColor = metricColor(place / last);
           if (place === 0) {
             cell.classList.add('metric-best');
             cell.replaceChildren(make('strong', '', value));

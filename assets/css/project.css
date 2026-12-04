@@ -199,7 +199,6 @@ main h3.title, .layer-panel .tric-options .title, .tric-improvements .tric-metri
 }
 .replay-metrics tbody tr > * { border-top: 1px solid var(--regic-line); }
 .replay-metrics thead th {
-  background: #f4f6f9;
   color: var(--regic-navy);
   font-weight: 800;
   vertical-align: bottom;
