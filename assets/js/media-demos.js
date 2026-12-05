@@ -8,6 +8,11 @@
   };
   const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
 
+  function preloadVideo(video) {
+    video.preload = 'auto';
+    if (video.dataset.src && !video.hasAttribute('src')) video.src = video.dataset.src;
+  }
+
   function watchVisibility(videos, onChange, {minimum = 0.1} = {}) {
     const visible = new Set();
     let active = false;
@@ -110,8 +115,6 @@
   }
   for (const video of editingVideos) {
     video.addEventListener('loadedmetadata', sizeEditingStage);
-    // Read dimensions even for scenes not selected yet.
-    if (!video.hasAttribute('width') || !video.hasAttribute('height')) video.preload = 'metadata';
   }
   sizeEditingStage();
 
@@ -350,6 +353,7 @@
     video.style.setProperty('--replay-mask', 'url("data:image/svg+xml,' + encodeURIComponent(mask) + '")');
     video.muted = video.defaultMuted = video.playsInline = video.loop = true;
     video.preload = 'none'; video.disablePictureInPicture = true;
+    video.dataset.src = pack.src;
     if (pack.poster) video.poster = pack.poster;
     video.setAttribute('aria-label', scene.name + ', synchronized physics comparison');
     const area = make('div', 'movie-area');
@@ -382,9 +386,9 @@
     article.replayMetricPanel = metricPanel;
     parent.append(article);
 
-    let loaded = false, ready = false, visible = false, held = false, frame = 0, callback = null;
+    let ready = false, visible = false, held = false, frame = 0, callback = null;
     let autoplayBlocked = false;
-    const canAutoplay = () => loaded && visible && !article.hidden && !document.hidden && !held && !autoplayBlocked;
+    const canAutoplay = () => video.hasAttribute('src') && visible && !article.hidden && !document.hidden && !held && !autoplayBlocked;
     const startup = createPlaybackRetry(video, {canPlay: canAutoplay, onError: showPlayError});
     const nativeFrames = typeof video.requestVideoFrameCallback === 'function';
     const frameAt = time => clamp(Math.floor(time * fps + .00001), 0, last);
@@ -456,7 +460,7 @@
         sync();
         return;
       }
-      load();
+      preloadVideo(video);
       if (ready && frame === last) { video.currentTime = 0; frame = 0; }
       startup.cancel();
       autoplayBlocked = false;
@@ -474,15 +478,9 @@
     video.addEventListener('seeked', () => { if (video.paused) frame = frameAt(video.currentTime); update(); });
     video.addEventListener('loadedmetadata', () => { ready = true; update(); }, {once: true});
     video.addEventListener('error', () => { ready = false; stopFrame(); status.hidden = false; status.textContent = 'Comparison video unavailable.'; update(); });
-    function load() {
-      if (loaded) return;
-      video.preload = 'auto';
-      video.src = pack.src;
-      loaded = true;
-    }
     watchVisibility([viewport], value => {
       visible = value;
-      if (visible) load();
+      if (visible) preloadVideo(video);
       sync();
     }, {minimum: 0});
     document.addEventListener('regic-example-change', () => {
@@ -575,4 +573,21 @@
   }
   window.addEventListener('resize', balanceReplayHeights, {passive: true});
   document.fonts?.ready.then(balanceReplayHeights);
+
+  // Give the teaser request a head start, then preload every other video,
+  // including hidden scenes. Fall back if the browser withholds loadeddata.
+  let preloadTimeout;
+  function preloadDemoVideos() {
+    clearTimeout(preloadTimeout);
+    teaser.removeEventListener('loadeddata', preloadDemoVideos);
+    teaser.removeEventListener('error', preloadDemoVideos);
+    for (const video of document.querySelectorAll('video:not(#project-teaser)')) preloadVideo(video);
+  }
+  if (teaser.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA || teaser.error) {
+    preloadDemoVideos();
+  } else {
+    teaser.addEventListener('loadeddata', preloadDemoVideos);
+    teaser.addEventListener('error', preloadDemoVideos);
+    preloadTimeout = setTimeout(preloadDemoVideos, 1500);
+  }
 })();

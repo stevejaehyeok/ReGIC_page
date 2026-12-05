@@ -30,7 +30,7 @@
       <div class="columns is-centered">
         <div class="column has-text-centered">
           <div class="paper-brand">
-            <img class="paper-logo" src="./assets/logo.png" width="2176" height="723" alt="ReGIC">
+            <img class="paper-logo" src="./assets/logo.png" width="2176" height="723" loading="eager" fetchpriority="low" alt="ReGIC">
           </div>
           <h1 class="title is-2 publication-title">
             <span>Reciprocal Geometry Guidance with Image-Layer Coupling for</span>
@@ -73,7 +73,7 @@
           <hr class="paper-nav-divider" aria-hidden="true">
           <div class="paper-teaser">
             <p class="paper-teaser-summary" id="teaser-tldr"><strong>TL;DR</strong> — ReGIC reconstructs <strong>physically stable, editable amodal 3D scenes from a single image</strong> through image-layer coupling and reciprocal geometry guidance, <strong>without additional training</strong>.</p>
-            <video id="project-teaser" width="1280" height="720" muted loop playsinline controls preload="metadata"
+            <video id="project-teaser" width="1280" height="720" muted loop playsinline controls preload="auto"
                    aria-label="ReGIC project teaser" aria-describedby="teaser-tldr teaser-summary" src="assets/videos/ReGIC_Teaser_Final_1x_Web.mp4">
               <a href="assets/videos/ReGIC_Teaser_Final_1x_Web.mp4">Download the ReGIC teaser (MP4)</a>
             </video>
@@ -102,13 +102,13 @@
         <video class="edit-video" width="1536" height="1024" muted loop playsinline controls preload="none" aria-label="Object editing in the Mountain scene" src="assets/videos/ours_demo_mountain.mp4"></video>
       </article>
       <article class="example" data-editing-scene="spinnerf_10" hidden>
-        <video class="edit-video" width="1536" height="864" muted loop playsinline controls preload="auto" aria-label="Object editing in the SPIn-NeRF #10 scene" src="assets/videos/ours_demo_spinnerf_10.mp4"></video>
+        <video class="edit-video" width="1536" height="864" muted loop playsinline controls preload="none" aria-label="Object editing in the SPIn-NeRF #10 scene" src="assets/videos/ours_demo_spinnerf_10.mp4"></video>
       </article>
       <article class="example" data-editing-scene="scannetpp-demo" hidden>
-        <video class="edit-video" width="1536" height="1024" muted loop playsinline controls preload="auto" aria-label="Object editing in the ScanNet++ scene" src="assets/videos/ours_demo_scannetpp.mp4"></video>
+        <video class="edit-video" width="1536" height="1024" muted loop playsinline controls preload="none" aria-label="Object editing in the ScanNet++ scene" src="assets/videos/ours_demo_scannetpp.mp4"></video>
       </article>
       <article class="example" data-editing-scene="gen_library" hidden>
-        <video class="edit-video" width="1536" height="1024" muted loop playsinline controls preload="auto" aria-label="Object editing in the Library scene" src="assets/videos/ours_demo_library2.mp4"></video>
+        <video class="edit-video" width="1536" height="1024" muted loop playsinline controls preload="none" aria-label="Object editing in the Library scene" src="assets/videos/ours_demo_library2.mp4"></video>
       </article>
       </div>
       <div class="scene-tabs" id="editing-choices" aria-label="Object editing scenes"></div>

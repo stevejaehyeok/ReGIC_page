@@ -168,7 +168,8 @@
     button.setAttribute('aria-label', item.label);
     const crop = document.createElement('img');
     crop.alt = '';
-    crop.loading = 'lazy';
+    crop.loading = 'eager';
+    crop.fetchPriority = 'low';
     crop.src = item.crop;
     const mask = item.mask;
     if (mask) {

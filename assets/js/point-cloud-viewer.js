@@ -696,7 +696,10 @@
           invalidate();
         });
         const img = new Image();
-        img.alt = layer.name; img.loading = 'lazy'; img.src = layer.image;
+        img.alt = layer.name;
+        img.loading = 'eager';
+        img.fetchPriority = 'low';
+        img.src = layer.image;
         label.append(toggle, document.createTextNode(layer.name), img);
         fragment.append(label);
       });

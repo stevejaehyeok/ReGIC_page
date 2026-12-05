@@ -86,10 +86,11 @@ function mountSceneTabs(tabs, entries, initialKey) {
     const thumbnail = exampleThumbnails[key];
     if (thumbnail) {
       const image = new Image();
-      image.src = thumbnail.image;
       image.alt = '';
       image.decoding = 'async';
-      image.loading = 'lazy';
+      image.loading = 'eager';
+      image.fetchPriority = 'low';
+      image.src = thumbnail.image;
       if (!thumbnail.input) button.title = 'Replay preview';
       button.append(image);
     }
