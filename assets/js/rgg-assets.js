@@ -87,7 +87,7 @@
     return take(dir + filename(step), window.RegicRGGFrames, id + ':object-' + objectId + ':layer-' + layer + ':' + step);
   }
   function trajectory(id) {
-    const url = './assets/rgg/trajectories/' + encodeURIComponent(id) + '.js';
+    const url = pointCloudAssetUrl('rgg/trajectories', id);
     return take(url, window.RegicRGGTrajectories, id);
   }
   window.regicRGGAssets = {directory, meta, frame, objectMeta, objectFrame, trajectory, teacherCubes, policy, stop, cap, patience,

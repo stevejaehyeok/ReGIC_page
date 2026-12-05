@@ -515,7 +515,7 @@
     const sink = document.createElement('script');
     sink.type = 'application/json';
     try {
-      await loadRegicScript('./assets/tric/' + encodeURIComponent(entry.block) + '.js', sink);
+      await loadRegicScript(pointCloudAssetUrl('tric', entry.block), sink);
       return JSON.parse(sink.textContent);
     } finally {
       sink.remove();

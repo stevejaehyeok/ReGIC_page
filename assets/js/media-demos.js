@@ -574,20 +574,33 @@
   window.addEventListener('resize', balanceReplayHeights, {passive: true});
   document.fonts?.ready.then(balanceReplayHeights);
 
-  // Give the teaser request a head start, then preload every other video,
-  // including hidden scenes. Fall back if the browser withholds loadeddata.
+  // Give the teaser request a head start before the other media and point clouds.
+  // Fall back if the browser withholds loadeddata.
   let preloadTimeout;
-  function preloadDemoVideos() {
+  function preloadDemoAssets() {
     clearTimeout(preloadTimeout);
-    teaser.removeEventListener('loadeddata', preloadDemoVideos);
-    teaser.removeEventListener('error', preloadDemoVideos);
+    teaser.removeEventListener('loadeddata', preloadDemoAssets);
+    teaser.removeEventListener('error', preloadDemoAssets);
     for (const video of document.querySelectorAll('video:not(#project-teaser)')) preloadVideo(video);
+
+    const pointClouds = [
+      ...(tricCatalog.scenes ?? []).filter(scene => scene.block).map(scene => pointCloudAssetUrl('tric', scene.block)),
+      ...rggCatalog.map(item => pointCloudAssetUrl('rgg/trajectories', item.block))
+    ];
+    for (const href of pointClouds) {
+      const link = make('link');
+      link.rel = 'preload';
+      link.as = 'script';
+      link.fetchPriority = 'low';
+      link.href = href;
+      document.head.append(link);
+    }
   }
   if (teaser.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA || teaser.error) {
-    preloadDemoVideos();
+    preloadDemoAssets();
   } else {
-    teaser.addEventListener('loadeddata', preloadDemoVideos);
-    teaser.addEventListener('error', preloadDemoVideos);
-    preloadTimeout = setTimeout(preloadDemoVideos, 1500);
+    teaser.addEventListener('loadeddata', preloadDemoAssets);
+    teaser.addEventListener('error', preloadDemoAssets);
+    preloadTimeout = setTimeout(preloadDemoAssets, 1500);
   }
 })();

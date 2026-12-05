@@ -1,3 +1,7 @@
+function pointCloudAssetUrl(folder, block) {
+  return './assets/' + folder + '/' + encodeURIComponent(block) + '.js';
+}
+
 function loadRegicScript(url, precedingNode) {
   return new Promise((resolve, reject) => {
     const script = document.createElement('script');

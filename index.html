@@ -6,6 +6,7 @@
   <meta name="referrer" content="no-referrer">
   <title>ReGIC | Reciprocal Geometry Guidance with Image-Layer Coupling</title>
 <link rel="icon" type="image/png" href="./assets/regic_tab_icon.png">
+  <link rel="preload" as="image" href="./assets/videos/teaser-poster.webp" fetchpriority="high">
   <link rel="stylesheet" href="./assets/css/vendor/bootstrap.css">
   <link rel="stylesheet" href="./assets/css/vendor/bulma.css">
   <link rel="stylesheet" href="./assets/css/fonts.css">
@@ -15,10 +16,10 @@
   <script defer src="./assets/data/physics.js"></script>
   <script defer src="./assets/data/tric.js"></script>
   <script defer src="./assets/data/rgg.js"></script>
-  <script defer src="./assets/js/shared.js"></script>
-  <script defer src="./assets/js/media-demos.js"></script>
-  <script defer src="./assets/js/rgg-assets.js"></script>
-  <script defer src="./assets/js/point-cloud-viewer.js"></script>
+  <script defer src="./assets/js/shared.js?v=cloud-preload"></script>
+  <script defer src="./assets/js/media-demos.js?v=cloud-preload"></script>
+  <script defer src="./assets/js/rgg-assets.js?v=cloud-preload"></script>
+  <script defer src="./assets/js/point-cloud-viewer.js?v=cloud-preload"></script>
   <script defer src="./assets/js/teacher-cube.js"></script>
   <script defer src="./assets/js/rgg-viewer.js"></script>
   <script defer src="./assets/js/bibtex.js"></script>
@@ -74,7 +75,8 @@
           <div class="paper-teaser">
             <p class="paper-teaser-summary" id="teaser-tldr"><strong>TL;DR</strong> — ReGIC reconstructs <strong>physically stable, editable amodal 3D scenes from a single image</strong> through image-layer coupling and reciprocal geometry guidance, <strong>without additional training</strong>.</p>
             <video id="project-teaser" width="1280" height="720" muted loop playsinline controls preload="auto"
-                   aria-label="ReGIC project teaser" aria-describedby="teaser-tldr teaser-summary" src="assets/videos/ReGIC_Teaser_Final_1x_Web.mp4">
+                   aria-label="ReGIC project teaser" aria-describedby="teaser-tldr teaser-summary"
+                   poster="./assets/videos/teaser-poster.webp" src="assets/videos/ReGIC_Teaser_Final_1x_Web.mp4">
               <a href="assets/videos/ReGIC_Teaser_Final_1x_Web.mp4">Download the ReGIC teaser (MP4)</a>
             </video>
             <section class="paper-teaser-abstract" aria-labelledby="abstract-title">
