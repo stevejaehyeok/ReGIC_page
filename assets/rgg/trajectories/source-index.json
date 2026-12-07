@@ -1,0 +1,72 @@
+[
+  {
+    "sample_id": "b810ab9f59eb4060be5be6df",
+    "object_id": 1,
+    "label": "SPIn-NeRF #10 · Object 1",
+    "erosion": 2,
+    "pointSize": 1.8
+  },
+  {
+    "sample_id": "0e96c291b00f4e9cb44eb526",
+    "object_id": 1,
+    "label": "gen_library #1",
+    "erosion": 2,
+    "pointSize": 1.8
+  },
+  {
+    "sample_id": "0e96c291b00f4e9cb44eb526",
+    "object_id": 4,
+    "label": "gen_library #4",
+    "erosion": 2,
+    "pointSize": 1.8
+  },
+  {
+    "sample_id": "front_facfc0bd-e9d0-45a1-bdfd-73dca226a623_Hallway-42009",
+    "object_id": 1,
+    "label": "Scene 013 #1",
+    "erosion": 1,
+    "pointSize": 2.5
+  },
+  {
+    "sample_id": "front_e63cf4ce-9f0a-42ce-8761-b044a5a7837c_Library-148932",
+    "object_id": 2,
+    "label": "Scene 026 #2",
+    "erosion": 0,
+    "pointSize": 1.3625
+  },
+  {
+    "sample_id": "front_e2e54170-715a-4bac-a2aa-5af903bf7d25_SecondBedroom-4970",
+    "object_id": 1,
+    "label": "Scene 007 #1",
+    "erosion": 1,
+    "pointSize": 1.8
+  },
+  {
+    "sample_id": "front_e2e54170-715a-4bac-a2aa-5af903bf7d25_SecondBedroom-4970",
+    "object_id": 3,
+    "label": "Scene 007 #3",
+    "erosion": 1,
+    "pointSize": 1.8
+  },
+  {
+    "sample_id": "front_e5f5c020-50fd-4deb-83ca-ad91542fd9c2_Library-11627",
+    "object_id": 4,
+    "label": "Scene 023 #4",
+    "erosion": 2,
+    "pointSize": 1.8
+  },
+  {
+    "sample_id": "front_fe4aa477-9203-4c50-a540-e1bbdf2d9fec_Aisle-1864",
+    "object_id": 2,
+    "label": "Scene 068 #2",
+    "erosion": 1,
+    "pointSize": 1.8
+  },
+  {
+    "sample_id": "b810ab9f59eb4060be5be6df",
+    "object_id": 3,
+    "label": "SPIn-NeRF #10 · Object 3",
+    "erosion": 2,
+    "pointSize": 1.8
+  }
+]

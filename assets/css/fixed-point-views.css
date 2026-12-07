@@ -1,0 +1,11 @@
+.cloud-grid .point-slot { display:block; position:relative; width:100%; aspect-ratio:4/3; background:#f6f6f6; }
+.rgg-selected-scene[data-object-block="rgg-trajectory-0"] .point-slot { background:#000; }
+.cloud-grid .point-slot model-viewer { display:block; position:absolute; inset:0; width:100%; height:100%; opacity:0; --progress-bar-height:0; }
+.cloud-grid .point-slot model-viewer.point-ready { opacity:1; }
+.tric-scene:fullscreen .cloud-grid .point-slot { height:100%; min-height:0; aspect-ratio:auto; }
+.rgg-debug-tools { display:flex; flex-wrap:wrap; align-items:center; justify-content:flex-end; gap:.4rem; margin:.35rem 0; }
+.rgg-debug-tools[hidden] { display:none; }
+.rgg-debug-note { font-size:.85em; }
+@media (max-width:767px) {
+  :where(html:not(.regic-reference-layout)) .cloud-grid .point-slot { aspect-ratio:1; }
+}
